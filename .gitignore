@@ -1,0 +1,6 @@
+.codex
+node_modules
+public
+.nvim-test
+nvim.log
+memo.md

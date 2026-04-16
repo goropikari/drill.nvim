@@ -1,0 +1,60 @@
+---@class VimDrillCursor
+---@field row integer
+---@field col integer
+
+---@class VimDrillProblem
+---@field id string
+---@field type "move"|"edit"
+---@field title string
+---@field description string
+---@field solution string
+---@field explanation string
+---@field mode "normal"|"insert"|"visual"
+---@field targetMode "normal"|"insert"|"visual"
+---@field content? string[]
+---@field initialContent? string[]
+---@field targetContent? string[]
+---@field initialCursor VimDrillCursor
+---@field targetCursor VimDrillCursor
+---@field targetCursors? VimDrillCursor[]
+---@field maxKeystrokes integer
+---@field optimalKeystrokes integer
+---@field tags string[]
+---@field difficulty integer
+
+---@class ProblemProgress
+---@field solved boolean
+---@field bestRank? "S"|"A"
+---@field bestKeystrokes? integer
+---@field lastKeystrokes? integer
+---@field lastRank? "S"|"A"|"F"
+---@field attempts integer
+---@field clears integer
+---@field lastPlayedAt? string
+
+---@class AppProgress
+---@field version integer
+---@field problems table<string, ProblemProgress>
+---@field lastProblemId? string
+---@field updatedAt string
+
+---@class AppSettings
+---@field showHints boolean
+---@field autoOpenResult boolean
+
+---@class SessionState
+---@field problemId string
+---@field bufnr integer
+---@field winid integer
+---@field hud_winid? integer
+---@field hud_bufnr? integer
+---@field result_winid? integer
+---@field result_bufnr? integer
+---@field currentLines string[]
+---@field currentCursor VimDrillCursor
+---@field mode "normal"|"insert"|"visual"
+---@field keystrokes string[]
+---@field keystrokeCount integer
+---@field isDirty boolean
+---@field gaveUp boolean
+---@field finished boolean

@@ -1,0 +1,577 @@
+[
+  {
+    "id": "edit_001",
+    "title": "1 文字削除",
+    "solution": "x",
+    "mode": "normal → normal",
+    "before": "typo[CURSOR]o",
+    "after": "typ[CURSOR]o",
+    "explanation": "カーソル上の不要な 1 文字は x で削除できる。",
+    "maxKeystrokes": 4,
+    "optimalKeystrokes": 1,
+    "tags": [
+      "edit",
+      "delete"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_002",
+    "title": "単語削除",
+    "solution": "dw",
+    "mode": "normal → normal",
+    "before": "keep [CURSOR]remove_now end",
+    "after": "keep [CURSOR]end",
+    "explanation": "単語を次の区切りまで削除するには dw を使う。",
+    "maxKeystrokes": 5,
+    "optimalKeystrokes": 2,
+    "tags": [
+      "edit",
+      "delete"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_003",
+    "title": "内側単語削除",
+    "solution": "diw",
+    "mode": "normal → normal",
+    "before": "total co[CURSOR]unt",
+    "after": "total[CURSOR] ",
+    "explanation": "カーソル下の単語を内部テキストオブジェクトで消すには diw を使う。",
+    "maxKeystrokes": 6,
+    "optimalKeystrokes": 3,
+    "tags": [
+      "edit",
+      "textobject"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_004",
+    "title": "単語を username に変更",
+    "solution": "ciwusername<Esc>",
+    "mode": "normal → normal",
+    "before": "us[CURSOR]er_name",
+    "after": "usernam[CURSOR]e",
+    "explanation": "単語全体の置換には ciw が向いている。",
+    "maxKeystrokes": 14,
+    "optimalKeystrokes": 11,
+    "tags": [
+      "edit",
+      "change"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_005",
+    "title": "行削除",
+
+    "solution": "dd",
+    "mode": "normal → normal",
+    "before": "first\n[CURSOR]remove me\nlast",
+    "after": "first\n[CURSOR]last",
+    "explanation": "現在行全体の削除は dd を使う。",
+    "maxKeystrokes": 5,
+    "optimalKeystrokes": 2,
+    "tags": [
+      "edit",
+      "line"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_006",
+    "title": "行末削除",
+
+    "solution": "D",
+    "mode": "normal → normal",
+    "before": "value[CURSOR] = 42;",
+    "after": "valu[CURSOR]e",
+    "explanation": "カーソル位置から行末まで削除するには D を使う。",
+    "maxKeystrokes": 4,
+    "optimalKeystrokes": 1,
+    "tags": [
+      "edit",
+      "line"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_007",
+    "title": "行末を new に変更",
+    "solution": "Cnew<Esc>",
+    "mode": "normal → normal",
+    "before": "status: [CURSOR]old",
+    "after": "status: ne[CURSOR]w",
+    "explanation": "カーソル位置から行末まで置き換えるには C を使う。",
+    "maxKeystrokes": 8,
+    "optimalKeystrokes": 5,
+    "tags": [
+      "edit",
+      "change"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_008",
+    "title": "先頭に user を挿入",
+    "solution": "iuser<Esc>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]name",
+    "after": "use[CURSOR]rname",
+    "explanation": "カーソル位置の前に文字を入れるには i を使う。",
+    "maxKeystrokes": 9,
+    "optimalKeystrokes": 5,
+    "tags": [
+      "edit",
+      "insert"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_009",
+    "title": "後ろへ追加",
+    "solution": "as<Esc>",
+    "mode": "normal → normal",
+    "before": "ke[CURSOR]y",
+    "after": "key[CURSOR]s",
+    "explanation": "カーソルの後ろに追加するには a を使う。",
+    "maxKeystrokes": 6,
+    "optimalKeystrokes": 3,
+    "tags": [
+      "edit",
+      "insert"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_010",
+    "title": "末尾に ; を追加",
+    "solution": "A;<Esc>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]return value",
+    "after": "return value[CURSOR];",
+    "explanation": "行末へ移動して挿入するには A を使う。",
+    "maxKeystrokes": 6,
+    "optimalKeystrokes": 3,
+    "tags": [
+      "edit",
+      "insert"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_011",
+    "title": "下に item 行を追加",
+    "solution": "oitem<Esc>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]header\nfooter",
+    "after": "header\nite[CURSOR]m\nfooter",
+    "explanation": "現在行の下に新しい行を作るには o を使う。",
+    "maxKeystrokes": 9,
+    "optimalKeystrokes": 6,
+    "tags": [
+      "edit",
+      "insert",
+      "line"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_012",
+    "title": "上に item 行を追加",
+    "solution": "Oitem<Esc>",
+    "mode": "normal → normal",
+    "before": "header\n[CURSOR]footer",
+    "after": "header\nite[CURSOR]m\nfooter",
+    "explanation": "現在行の上に新しい行を作るには O を使う。",
+    "maxKeystrokes": 9,
+    "optimalKeystrokes": 6,
+    "tags": [
+      "edit",
+      "insert",
+      "line"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_013",
+    "title": "途中へ i を追加",
+    "solution": "ai<Esc>",
+    "mode": "normal → normal",
+    "before": "lo[CURSOR]gn",
+    "after": "log[CURSOR]in",
+    "explanation": "カーソル位置の直後に文字を追加するには a を使う。",
+    "maxKeystrokes": 6,
+    "optimalKeystrokes": 3,
+    "tags": [
+      "edit",
+      "insert"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_014",
+    "title": "途中へ挿入",
+    "solution": "il<Esc>",
+    "mode": "normal → normal",
+    "before": "he[CURSOR]lo",
+    "after": "he[CURSOR]llo",
+    "explanation": "カーソル位置の直前に文字を挿入するには i を使う。",
+    "maxKeystrokes": 6,
+    "optimalKeystrokes": 3,
+    "tags": [
+      "edit",
+      "insert"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_015",
+    "title": "2 単語削除",
+    "solution": "2dw",
+    "mode": "normal → normal",
+    "before": "red [CURSOR]green blue gold",
+    "after": "red [CURSOR]gold",
+    "explanation": "2dw で 2 単語分をまとめて削除できる。",
+    "maxKeystrokes": 6,
+    "optimalKeystrokes": 3,
+    "tags": [
+      "edit",
+      "delete",
+      "count"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_016",
+    "title": "単語末尾まで変更",
+    "solution": "cwdog<Esc>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]cat;",
+    "after": "do[CURSOR]g;",
+    "explanation": "cw はカーソル位置から単語末尾まで変更する。後ろの ; は残る。",
+    "maxKeystrokes": 8,
+    "optimalKeystrokes": 6,
+    "tags": [
+      "edit",
+      "change"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_017",
+    "title": "3 文字削除",
+    "solution": "3x",
+    "mode": "normal → normal",
+    "before": "hello[CURSOR]ooox",
+    "after": "hello[CURSOR]x",
+    "explanation": "後ろの文字を残したまま 3 文字だけ消すなら、数値プレフィックス付き x が向いている。",
+    "maxKeystrokes": 2,
+    "optimalKeystrokes": 2,
+    "tags": [
+      "edit",
+      "delete",
+      "count"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_018",
+    "title": "手前 1 文字削除",
+    "solution": "X",
+    "mode": "normal → normal",
+    "before": "done;[CURSOR]x",
+    "after": "done[CURSOR]x",
+    "explanation": "カーソル手前の 1 文字を削除するには X を使う。",
+    "maxKeystrokes": 4,
+    "optimalKeystrokes": 1,
+    "tags": [
+      "edit",
+      "delete"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_019",
+    "title": "2 行削除",
+    "solution": "2dd",
+    "mode": "normal → normal",
+    "before": "keep\n[CURSOR]drop1\ndrop2\ntail",
+    "after": "keep\n[CURSOR]tail",
+    "explanation": "2dd は現在行から下へ 2 行をまとめて削除する。",
+    "maxKeystrokes": 6,
+    "optimalKeystrokes": 3,
+    "tags": [
+      "edit",
+      "line",
+      "count"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_020",
+    "title": "置換モードで上書き",
+    "solution": "Rlua<Esc>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]js!",
+    "after": "lu[CURSOR]a",
+    "explanation": "R は置換モードに入り、既存の文字を順に上書きする。",
+    "maxKeystrokes": 8,
+    "optimalKeystrokes": 6,
+    "tags": [
+      "edit",
+      "replace"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_021",
+    "title": "単語の大文字小文字を反転",
+    "solution": "g~w",
+    "mode": "normal → normal",
+    "before": "prefix [CURSOR]MiXeD stay",
+    "after": "prefix [CURSOR]mIxEd stay",
+    "explanation": "g~ とモーションを組み合わせると、範囲の大文字小文字を反転できる。",
+    "maxKeystrokes": 5,
+    "optimalKeystrokes": 3,
+    "tags": [
+      "edit",
+      "case"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_022",
+    "title": "直前の変更を繰り返す",
+    "solution": "x.",
+    "mode": "normal → normal",
+    "before": "b[CURSOR]aad",
+    "after": "b[CURSOR]d",
+    "explanation": ". で直前の変更をもう一度繰り返せる。",
+    "maxKeystrokes": 4,
+    "optimalKeystrokes": 2,
+    "tags": [
+      "edit",
+      "repeat"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_023",
+    "title": "末尾に { を追加",
+    "solution": "A {<Esc>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]fn main()",
+    "after": "fn main() [CURSOR]{",
+    "explanation": "複数文字の追加でも A が使える。",
+    "maxKeystrokes": 7,
+    "optimalKeystrokes": 4,
+    "tags": [
+      "edit",
+      "insert"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_024",
+    "title": "非空白先頭へ挿入",
+    "solution": "Iprefix_<Esc>",
+    "mode": "normal → normal",
+    "before": "    va[CURSOR]lue",
+    "after": "    prefix[CURSOR]_value",
+    "explanation": "I は行頭の非空白文字位置へ移動して挿入を始める。",
+    "maxKeystrokes": 12,
+    "optimalKeystrokes": 9,
+    "tags": [
+      "edit",
+      "insert"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_025",
+    "title": "絶対行頭へ挿入",
+    "solution": "gI//<Esc>",
+    "mode": "normal → normal",
+    "before": "    [CURSOR]value",
+    "after": "/[CURSOR]/    value",
+    "explanation": "gI はインデントを無視して絶対行頭から挿入を始める。ここでは // だけを先頭に足す。",
+    "maxKeystrokes": 9,
+    "optimalKeystrokes": 6,
+    "tags": [
+      "edit",
+      "insert"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_026",
+    "title": "末尾 2 文字削除",
+    "solution": "2x",
+    "mode": "normal → normal",
+    "before": "value[CURSOR]ee",
+    "after": "valu[CURSOR]e",
+    "explanation": "同じ削除を繰り返すなら 2x が短い。",
+    "maxKeystrokes": 5,
+    "optimalKeystrokes": 2,
+    "tags": [
+      "edit",
+      "delete",
+      "count"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_027",
+    "title": "行を下へ移動",
+    "solution": "ddp",
+    "mode": "normal → normal",
+    "before": "one\n[CURSOR]two\nthree",
+    "after": "one\nthree\n[CURSOR]two",
+    "explanation": "dd で切って p で下に貼ると、現在行を 1 つ下へ移動できる。",
+    "maxKeystrokes": 5,
+    "optimalKeystrokes": 3,
+    "tags": [
+      "edit",
+      "put",
+      "line"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_028",
+    "title": "行を上へ移動",
+    "solution": "ddP",
+    "mode": "normal → normal",
+    "before": "one\ntwo\n[CURSOR]three",
+    "after": "one\n[CURSOR]three\ntwo",
+    "explanation": "dd で切って P で上に貼ると、現在行を 1 つ上へ移動できる。",
+    "maxKeystrokes": 5,
+    "optimalKeystrokes": 3,
+    "tags": [
+      "edit",
+      "put",
+      "line"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_029",
+    "title": "1 文字置換",
+    "solution": "rx",
+    "mode": "normal → normal",
+    "before": "f[CURSOR]oo",
+    "after": "f[CURSOR]xo",
+    "explanation": "r + 文字で、カーソル上の 1 文字を即座に置き換える。",
+    "maxKeystrokes": 4,
+    "optimalKeystrokes": 2,
+    "tags": ["edit", "replace"],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_030",
+    "title": "文字を消して 2 文字挿入",
+    "solution": "sxy<Esc>",
+    "mode": "normal → normal",
+    "before": "a[CURSOR]bc",
+    "after": "ax[CURSOR]yc",
+    "explanation": "s は 1 文字消して挿入モードに入る。2 文字入れるなら r では足りない。",
+    "maxKeystrokes": 6,
+    "optimalKeystrokes": 4,
+    "tags": ["edit", "substitute"],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_031",
+    "title": "行全体を置換",
+    "solution": "Snew<Esc>",
+    "mode": "normal → normal",
+    "before": "old [CURSOR]line",
+    "after": "ne[CURSOR]w",
+    "explanation": "S は行全体を削除して挿入モードに入る。",
+    "maxKeystrokes": 7,
+    "optimalKeystrokes": 5,
+    "tags": ["edit", "substitute", "line"],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_032",
+    "title": "大文字小文字反転",
+    "solution": "~",
+    "mode": "normal → normal",
+    "before": "[CURSOR]abc",
+    "after": "A[CURSOR]bc",
+    "explanation": "~ はカーソル下の文字の大文字小文字を入れ替えて右に移動する。",
+    "maxKeystrokes": 3,
+    "optimalKeystrokes": 1,
+    "tags": ["edit", "case"],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_033",
+    "title": "行の結合",
+    "solution": "J",
+    "mode": "normal → normal",
+    "before": "first[CURSOR]\nsecond",
+    "after": "first[CURSOR] second",
+    "explanation": "J は現在行と次の行をスペース 1 つ挟んで結合する。",
+    "maxKeystrokes": 3,
+    "optimalKeystrokes": 1,
+    "tags": ["edit", "line"],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_034",
+    "title": "インデント",
+    "solution": ">>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]text",
+    "after": "[CURSOR]    text",
+    "explanation": ">> で現在の行を右へインデントする。",
+    "maxKeystrokes": 4,
+    "optimalKeystrokes": 2,
+    "tags": ["edit", "indent"],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_035",
+    "title": "逆インデント",
+    "solution": "<<",
+    "mode": "normal → normal",
+    "before": "    [CURSOR]text",
+    "after": "tex[CURSOR]t",
+    "explanation": "<< で現在の行を左へ戻す。実行後のカーソルは行頭ではなく 4 文字目に残る。",
+    "maxKeystrokes": 4,
+    "optimalKeystrokes": 2,
+    "tags": ["edit", "indent"],
+    "difficulty": 1
+  },
+  {
+    "id": "edit_036",
+    "title": "単語を小文字化",
+    "solution": "guw",
+    "mode": "normal → normal",
+    "before": "[CURSOR]WORD",
+    "after": "[CURSOR]word",
+    "explanation": "gu + モーションで、指定範囲を小文字にする。",
+    "maxKeystrokes": 5,
+    "optimalKeystrokes": 3,
+    "tags": ["edit", "case"],
+    "difficulty": 3
+  },
+  {
+    "id": "edit_037",
+    "title": "単語を大文字化",
+    "solution": "gUw",
+    "mode": "normal → normal",
+    "before": "[CURSOR]word",
+    "after": "[CURSOR]WORD",
+    "explanation": "gU + モーションで、指定範囲を大文字にする。",
+    "maxKeystrokes": 5,
+    "optimalKeystrokes": 3,
+    "tags": ["edit", "case"],
+    "difficulty": 3
+  }
+]
