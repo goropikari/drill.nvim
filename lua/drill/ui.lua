@@ -1,6 +1,7 @@
 local M = {}
 
 local problems = require("drill.problems")
+local i18n = require("drill.i18n")
 
 local state = {
   stats_bufnr = nil,
@@ -53,10 +54,10 @@ local function problem_items(app, difficulty)
           status_label(progress),
           difficulty_label(problem.difficulty),
           problem.id,
-          problem.title
+          i18n.problem_title(problem, app.settings)
         ),
         description = ("%s | tags: %s | optimal/max: %d/%d"):format(
-          problem.description,
+          i18n.problem_description(problem, app.settings),
           table.concat(problem.tags, ", "),
           problem.optimalKeystrokes,
           problem.maxKeystrokes
@@ -71,7 +72,7 @@ local function problem_label(item)
   return item.text .. "  " .. item.description
 end
 
-local function select_with_snacks(items, on_choice, difficulty)
+local function select_with_snacks(app, items, on_choice, difficulty)
   local ok, picker = pcall(require, "snacks.picker")
   if not ok or type(picker.select) ~= "function" then
     return false
@@ -79,7 +80,9 @@ local function select_with_snacks(items, on_choice, difficulty)
 
   local prompt = "drill.nvim problems"
   if difficulty then
-    prompt = prompt .. " (Difficulty " .. difficulty .. ")"
+    prompt = i18n.t(app.settings, "problem_picker_prompt_difficulty", difficulty)
+  else
+    prompt = i18n.t(app.settings, "problem_picker_prompt")
   end
 
   local selected = pcall(picker.select, items, {
@@ -102,13 +105,13 @@ function M.render_problem_list(app, difficulty)
     app.start(choice.problem.id)
   end
 
-  if select_with_snacks(items, on_choice, difficulty) then
+  if select_with_snacks(app, items, on_choice, difficulty) then
     return
   end
 
-  local prompt = "drill.nvim problem"
+  local prompt = i18n.t(app.settings, "problem_select_prompt")
   if difficulty then
-    prompt = prompt .. " (Difficulty " .. difficulty .. ")"
+    prompt = i18n.t(app.settings, "problem_select_prompt_difficulty", difficulty)
   end
 
   vim.ui.select(items, {
@@ -145,16 +148,16 @@ function M.render_stats(app)
   end
 
   local lines = {
-    "drill.nvim Stats",
+    i18n.t(app.settings, "stats_title"),
     "",
-    ("Total problems: %d"):format(total),
-    ("Solved: %d"):format(solved),
-    ("Attempts: %d"):format(attempts),
-    ("Clears: %d"):format(clears),
-    ("Best rank S: %d"):format(best_s),
-    ("Best rank A: %d"):format(best_a),
+    i18n.t(app.settings, "total_problems", total),
+    i18n.t(app.settings, "solved", solved),
+    i18n.t(app.settings, "attempts", attempts),
+    i18n.t(app.settings, "clears", clears),
+    i18n.t(app.settings, "best_rank_s", best_s),
+    i18n.t(app.settings, "best_rank_a", best_a),
     "",
-    "Per problem:",
+    i18n.t(app.settings, "per_problem"),
     "",
   }
 
@@ -219,10 +222,10 @@ function M.render_hud(session, problem)
   end
 
   local lines = {
-    ("Problem: %s"):format(problem.title),
-    problem.description,
+    i18n.t(session.settings, "problem", i18n.problem_title(problem, session.settings)),
+    i18n.problem_description(problem, session.settings),
     "",
-    "Goal:",
+    i18n.t(session.settings, "goal"),
   }
 
   local target_info = format_target(problem)
@@ -231,18 +234,18 @@ function M.render_hud(session, problem)
   end
 
   table.insert(lines, "")
-  table.insert(lines, ("Mode: %s"):format(session.mode))
-  table.insert(lines, ("Keys: %d / %d"):format(session.keystrokeCount, problem.maxKeystrokes))
-  table.insert(lines, ("Remaining: %d"):format(math.max(problem.maxKeystrokes - session.keystrokeCount, 0)))
+  table.insert(lines, i18n.t(session.settings, "mode", session.mode))
+  table.insert(lines, i18n.t(session.settings, "keys", session.keystrokeCount, problem.maxKeystrokes))
+  table.insert(lines, i18n.t(session.settings, "remaining", math.max(problem.maxKeystrokes - session.keystrokeCount, 0)))
 
   if #session.keystrokes > 0 then
     table.insert(lines, "")
-    table.insert(lines, "History:")
+    table.insert(lines, i18n.t(session.settings, "history"))
     table.insert(lines, table.concat(vim.list_slice(session.keystrokes, math.max(#session.keystrokes - 9, 1), #session.keystrokes), " "))
   end
 
   table.insert(lines, "")
-  table.insert(lines, "Commands:")
+  table.insert(lines, i18n.t(session.settings, "commands"))
   table.insert(lines, ",p  problems")
   table.insert(lines, ",n  next")
   table.insert(lines, ",r  reset")
@@ -283,20 +286,20 @@ function M.show_result(session, result, problem, progress_entry, settings)
   local lines = {
     result.message,
     "",
-    ("Rank: %s"):format(result.rank),
-    ("Keystrokes: %d"):format(result.keystrokes),
-    ("Best: %s"):format(progress_entry and progress_entry.bestKeystrokes and tostring(progress_entry.bestKeystrokes) or "-"),
-    ("Optimal: %d"):format(problem.optimalKeystrokes),
-    ("Max: %d"):format(problem.maxKeystrokes),
+    i18n.t(settings, "rank", result.rank),
+    i18n.t(settings, "keystrokes", result.keystrokes),
+    i18n.t(settings, "best", progress_entry and progress_entry.bestKeystrokes and tostring(progress_entry.bestKeystrokes) or "-"),
+    i18n.t(settings, "optimal", problem.optimalKeystrokes),
+    i18n.t(settings, "max", problem.maxKeystrokes),
   }
 
   if result.show_solution then
     table.insert(lines, "")
-    table.insert(lines, "Solution:")
+    table.insert(lines, i18n.t(settings, "solution"))
     table.insert(lines, problem.solution)
     table.insert(lines, "")
-    table.insert(lines, "Explanation:")
-    table.insert(lines, problem.explanation)
+    table.insert(lines, i18n.t(settings, "explanation"))
+    table.insert(lines, i18n.problem_explanation(problem, settings))
   end
 
   vim.api.nvim_set_current_win(session.winid)

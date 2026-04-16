@@ -7,6 +7,7 @@ local problems = require("drill.problems")
 local session = require("drill.session")
 local ui = require("drill.ui")
 local commands = require("drill.commands")
+local i18n = require("drill.i18n")
 
 local function setup_snacks()
   local ok, snacks = pcall(require, "snacks")
@@ -23,10 +24,12 @@ local function setup_snacks()
   })
 end
 
-function M.setup()
+function M.setup(opts)
   if M._setup_done then
     return M
   end
+
+  opts = opts or {}
 
   setup_snacks()
 
@@ -36,11 +39,31 @@ function M.setup()
   M.ui = ui
   M.progress = storage.load_progress()
   M.settings = storage.load_settings()
+  if opts.language ~= nil then
+    if not i18n.is_valid_language(opts.language) then
+      error(i18n.t(M.settings, "invalid_language"))
+    end
+    M.settings.language = opts.language
+  end
+
+  function M.set_language(language, persist)
+    if not i18n.is_valid_language(language) then
+      vim.notify(i18n.t(M.settings, "invalid_language"), vim.log.levels.ERROR)
+      return false
+    end
+
+    M.settings.language = language
+    if persist ~= false then
+      M.storage.save_settings(M.settings)
+    end
+    vim.notify(i18n.t(M.settings, "language_updated", i18n.resolve_language(M.settings)), vim.log.levels.INFO)
+    return true
+  end
 
   function M.start(problem_id)
     local problem = problems.get(problem_id)
     if not problem then
-      vim.notify("drill.nvim: unknown problem id " .. tostring(problem_id), vim.log.levels.ERROR)
+      vim.notify(i18n.t(M.settings, "unknown_problem_id", tostring(problem_id)), vim.log.levels.ERROR)
       return
     end
     session.start(M, problem)

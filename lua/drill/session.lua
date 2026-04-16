@@ -1,6 +1,7 @@
 local judge = require("drill.judge")
 local ui = require("drill.ui")
 local problems = require("drill.problems")
+local i18n = require("drill.i18n")
 
 local M = {}
 
@@ -69,7 +70,7 @@ local function refresh_state(session, problem)
   session.mode = current.mode
   local status = ("%s  %s  keys:%d/%d  mode:%s"):format(
     problem.id,
-    problem.title,
+    i18n.problem_title(problem, session.settings),
     session.keystrokeCount,
     problem.maxKeystrokes,
     session.mode
@@ -147,18 +148,18 @@ finish = function(app, success, reason, show_solution)
 
   app.storage.record_result(app.progress, problem.id, result)
 
-  local message = success and "Success" or (reason == "giveup" and "Gave up" or "Failed")
   ui.show_result(session, {
     rank = rank,
     keystrokes = session.keystrokeCount,
-    message = success and ("SUCCESS [" .. rank .. "]") or (reason == "giveup" and "GAVE UP [F]" or "FAILED [F]"),
+    message = success and i18n.t(app.settings, "success", rank)
+      or (reason == "giveup" and i18n.t(app.settings, "gave_up") or i18n.t(app.settings, "failed")),
     show_solution = show_solution,
   }, problem, app.progress.problems[problem.id], app.settings)
 
   if success then
-    vim.notify(("drill.nvim: %s cleared with rank %s"):format(problem.id, rank), vim.log.levels.INFO)
+    vim.notify(i18n.t(app.settings, "cleared_with_rank", problem.id, rank), vim.log.levels.INFO)
   elseif reason == "limit" then
-    vim.notify(("drill.nvim: %s failed after exceeding %d keys"):format(problem.id, problem.maxKeystrokes), vim.log.levels.WARN)
+    vim.notify(i18n.t(app.settings, "failed_limit", problem.id, problem.maxKeystrokes), vim.log.levels.WARN)
   end
 end
 
@@ -169,7 +170,7 @@ end
 function M.reset(app)
   local session = state.active
   if not session then
-    vim.notify("drill.nvim: no active session", vim.log.levels.WARN)
+    vim.notify(i18n.t(app.settings, "no_active_session"), vim.log.levels.WARN)
     return
   end
 
@@ -198,7 +199,7 @@ end
 function M.give_up(app)
   local session = state.active
   if not session then
-    vim.notify("drill.nvim: no active session", vim.log.levels.WARN)
+    vim.notify(i18n.t(app.settings, "no_active_session"), vim.log.levels.WARN)
     return
   end
   session.gaveUp = true
@@ -212,7 +213,7 @@ function M.next(app)
   if next_problem then
     app.start(next_problem.id)
   else
-    vim.notify("drill.nvim: reached the last problem", vim.log.levels.INFO)
+    vim.notify(i18n.t(app.settings, "reached_last_problem"), vim.log.levels.INFO)
   end
 end
 
@@ -246,6 +247,7 @@ function M.start(app, problem)
     currentLines = buffer_lines(problem),
     currentCursor = vim.deepcopy(problem.initialCursor),
     mode = problem.mode,
+    settings = app.settings,
     keystrokes = {},
     skip_keys = {},
     pending_leader = nil,
@@ -258,7 +260,7 @@ function M.start(app, problem)
   }
 
   vim.keymap.set("n", "q", function()
-    vim.notify("drill.nvim: use :DrillGiveUp to abandon the session", vim.log.levels.INFO)
+    vim.notify(i18n.t(app.settings, "use_giveup"), vim.log.levels.INFO)
   end, { buffer = bufnr, silent = true })
 
   app.progress.lastProblemId = problem.id

@@ -1,6 +1,8 @@
 local M = {}
 
 function M.register(app)
+  local i18n = require("drill.i18n")
+
   local function register(name, fn, opts)
     vim.api.nvim_create_user_command(name, fn, opts or {})
   end
@@ -83,14 +85,31 @@ function M.register(app)
   register("VimDrillNext", next_command)
 
   local function clear_progress_command()
-    vim.ui.input({ prompt = "Clear all drill progress? (y/N) " }, function(input)
+    vim.ui.input({ prompt = i18n.t(app.settings, "clear_progress_prompt") }, function(input)
       if input and input:lower() == "y" then
         app.progress = app.storage.clear_progress()
-        vim.notify("drill.nvim: all progress has been cleared", vim.log.levels.INFO)
+        vim.notify(i18n.t(app.settings, "all_progress_cleared"), vim.log.levels.INFO)
       end
     end)
   end
   register("DrillClearProgress", clear_progress_command)
+
+  local function language_command(opts)
+    app.set_language(opts.args)
+  end
+
+  local complete_language = function()
+    return { "auto", "en", "ja" }
+  end
+
+  register("DrillLang", language_command, {
+    nargs = 1,
+    complete = complete_language,
+  })
+  register("VimDrillLang", language_command, {
+    nargs = 1,
+    complete = complete_language,
+  })
 end
 
 return M

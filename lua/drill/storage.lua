@@ -74,6 +74,7 @@ function M.default_settings()
   return {
     showHints = true,
     autoOpenResult = true,
+    language = "auto",
   }
 end
 
@@ -111,6 +112,9 @@ function M.load_settings()
   end
   if settings.autoOpenResult == nil then
     settings.autoOpenResult = true
+  end
+  if settings.language == nil or settings.language == "" then
+    settings.language = "auto"
   end
   return settings
 end

@@ -1,18 +1,23 @@
 # drill.nvim
 
-Neovim 上で実際に操作しながら Vim / Neovim の移動・編集を練習する学習プラグインです。問題は JSON で定義され、判定はコマンド列ではなく最終状態で行います。
+[日本語 README](./README_ja.md)
+
+[![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/goropikari/drill.nvim)
+
+`drill.nvim` is a training plugin for Vim / Neovim motions and editing. You solve each exercise by operating on a real scratch buffer inside Neovim. Problems are defined in JSON, and success is judged by the final buffer state rather than a fixed command sequence.
 
 ## Features
 
-- 問題一覧表示
-- scratch buffer 上での学習セッション
-- 入力ごとの自動判定
-- `/` / `?` 検索入力も含むキーストローク計測
-- S / A / F ランク計算
-- 進捗のローカル保存
-- 統計表示
-- JSON ベースの問題追加
-- 同梱 84 問
+- Browse bundled problems
+- Practice in a dedicated scratch-buffer session
+- Automatic evaluation after each input
+- Keystroke counting including `/` and `?` searches
+- S / A / F rank calculation
+- Local progress persistence
+- Stats view
+- JSON-based problem authoring
+- 84 bundled exercises
+- English / Japanese problem text
 
 ## Installation
 
@@ -20,48 +25,59 @@ Neovim 上で実際に操作しながら Vim / Neovim の移動・編集を練�
 {
   "goropikari/drill.nvim",
   config = function()
-    require("drill").setup()
+    require("drill").setup({
+      language = "auto", -- "auto" | "ja" | "en"
+    })
   end,
 }
 ```
 
 ## Commands
 
-- `:DrillStart` 問題一覧を開く
-  `snacks.nvim` が使える場合は picker を使い、なければ `vim.ui.select` にフォールバックします。
-- `:DrillStart {problem_id}` 指定問題を開始
-- `:DrillProblems` 問題一覧を開く
-- `:DrillProblems {difficulty}` 指定した難易度の問題のみを一覧表示
-- `:DrillStats` 統計画面を開く
-- `:DrillReset` 現在の問題をリセット
-- `:DrillGiveUp` 現在の問題を諦める
-- `:DrillNext` 次の問題を開始
-  最後の問題では先頭へ戻らず、その場で停止します。
+- `:DrillStart`
+  Open the problem list. If `snacks.nvim` is available, `drill.nvim` uses its picker and falls back to `vim.ui.select` otherwise.
+- `:DrillStart {problem_id}`
+  Start a specific problem.
+- `:DrillProblems`
+  Open the problem list.
+- `:DrillProblems {difficulty}`
+  Show only problems for the given difficulty.
+- `:DrillStats`
+  Open the stats view.
+- `:DrillReset`
+  Reset the current problem.
+- `:DrillGiveUp`
+  Give up on the current problem.
+- `:DrillNext`
+  Start the next problem.
+  At the last problem, it stops instead of wrapping to the beginning.
+- `:DrillLang {auto|ja|en}`
+  Change the problem text language.
 
 ## Session UI
 
-学習セッションでは専用タブで編集用 scratch buffer が開き、右側に情報ペイン、判定後は下側に結果ペインが開きます。floating window は使いません。
+Each training session opens in its own tab with an editing scratch buffer, an information pane on the right, and a result pane below after evaluation. It does not use floating windows.
 
-- 問題タイトル
-- 説明と目標
-- 現在モード
-- 現在タイプ数
-- 残りタイプ数
-- 入力履歴
-- `:DrillGiveUp` / `:DrillReset` / `:DrillNext` の導線
+- Problem title
+- Description and goal
+- Current mode
+- Current keystroke count
+- Remaining keystrokes
+- Recent input history
+- Shortcuts for `:DrillGiveUp`, `:DrillReset`, and `:DrillNext`
 
 ## Data Format
 
-問題は `data/problems/*.json` に配置します。移動問題と編集問題の両方に対応しています。移動問題には通常のカーソル移動に加えて、`find`、`search`、`visual` 系の課題も含められます。
+Problems live under `data/problems/*.json`. Both movement and editing problems are supported. Movement problems can include not only regular cursor motions, but also `find`, `search`, and `visual` style exercises.
 
 ```json
 {
   "id": "move_001",
   "type": "move",
-  "title": "単語先頭へ移動",
-  "description": "map の m に 2 タイプ以内で移動せよ",
+  "title": "Move to the word start",
+  "description": "Move to the m in map within 2 keystrokes",
   "solution": "w",
-  "explanation": "次の単語先頭へ移動するので w を使う",
+  "explanation": "Use w to move to the start of the next word",
   "mode": "normal",
   "targetMode": "normal",
   "content": ["const users = data.results.map((user) => {"],
@@ -74,18 +90,20 @@ Neovim 上で実際に操作しながら Vim / Neovim の移動・編集を練�
 }
 ```
 
-短縮形式として、現在の同梱問題データでは `before` / `after` に `[CURSOR]` を埋め込む書き方と `mode: "normal → normal"` のような記法も使えます。
+The bundled problem set also supports a shorthand format using `before` / `after` with embedded `[CURSOR]` markers and mode strings such as `normal → normal`.
 
 ## Progress Storage
 
-進捗は以下に保存されます。
+Progress and settings are stored in:
 
 - `stdpath("data")/drill/progress.json`
 - `stdpath("state")/drill/settings.json`
 
+`settings.json` also stores the display language. When `language = "auto"`, `drill.nvim` resolves it from `LC_ALL`, `LC_MESSAGES`, or `LANG`.
+
 ## Development
 
-headless での読み込み確認:
+Headless load check:
 
 ```sh
 nvim --headless -u NONE +"set rtp+=." +"lua require('drill').setup()" +q

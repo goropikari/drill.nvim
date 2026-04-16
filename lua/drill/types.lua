@@ -41,6 +41,7 @@
 ---@class AppSettings
 ---@field showHints boolean
 ---@field autoOpenResult boolean
+---@field language "auto"|"en"|"ja"
 
 ---@class SessionState
 ---@field problemId string
@@ -53,6 +54,7 @@
 ---@field currentLines string[]
 ---@field currentCursor VimDrillCursor
 ---@field mode "normal"|"insert"|"visual"
+---@field settings AppSettings
 ---@field keystrokes string[]
 ---@field keystrokeCount integer
 ---@field isDirty boolean
