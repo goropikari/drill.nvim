@@ -4,8 +4,14 @@ local function mode_group(mode)
   if mode:sub(1, 1) == "i" then
     return "insert"
   end
-  if mode:sub(1, 1) == "v" or mode == "V" or mode == "\22" then
+  if mode:sub(1, 1) == "v" then
     return "visual"
+  end
+  if mode == "V" then
+    return "visual_line"
+  end
+  if mode == "\22" then
+    return "visual_block"
   end
   return "normal"
 end
@@ -37,6 +43,9 @@ local function cursor_matches(problem, state)
 end
 
 local function mode_matches(problem, state)
+  if problem.targetMode == "visual" then
+    return state.mode == "visual" or state.mode == "visual_line" or state.mode == "visual_block"
+  end
   return state.mode == problem.targetMode
 end
 

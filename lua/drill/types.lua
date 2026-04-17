@@ -9,8 +9,8 @@
 ---@field description string
 ---@field solution string
 ---@field explanation string
----@field mode "normal"|"insert"|"visual"
----@field targetMode "normal"|"insert"|"visual"
+---@field mode "normal"|"insert"|"visual"|"visual_line"|"visual_block"
+---@field targetMode "normal"|"insert"|"visual"|"visual_line"|"visual_block"
 ---@field content? string[]
 ---@field initialContent? string[]
 ---@field targetContent? string[]
@@ -53,7 +53,7 @@
 ---@field result_bufnr? integer
 ---@field currentLines string[]
 ---@field currentCursor VimDrillCursor
----@field mode "normal"|"insert"|"visual"
+---@field mode "normal"|"insert"|"visual"|"visual_line"|"visual_block"
 ---@field settings AppSettings
 ---@field keystrokes string[]
 ---@field keystrokeCount integer
