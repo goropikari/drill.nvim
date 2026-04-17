@@ -241,7 +241,7 @@ function M.render_hud(session, problem)
   if #session.keystrokes > 0 then
     table.insert(lines, "")
     table.insert(lines, i18n.t(session.settings, "history"))
-    table.insert(lines, table.concat(vim.list_slice(session.keystrokes, math.max(#session.keystrokes - 9, 1), #session.keystrokes), " "))
+    table.insert(lines, table.concat(session.keystrokes, " "))
   end
 
   table.insert(lines, "")
