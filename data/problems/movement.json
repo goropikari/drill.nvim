@@ -391,22 +391,6 @@
     "difficulty": 1
   },
   {
-    "id": "move_035",
-    "title": ": 検索を繰り返す",
-    "solution": "f:;",
-    "mode": "normal → normal",
-    "before": "[CURSOR]ab:cd:ef",
-    "after": "ab:cd[CURSOR]:ef",
-    "explanation": "直前の f 検索を繰り返すには ; を使う。",
-    "maxKeystrokes": 5,
-    "optimalKeystrokes": 3,
-    "tags": [
-      "movement",
-      "repeat"
-    ],
-    "difficulty": 2
-  },
-  {
     "id": "move_036",
     "title": "戻って 1 文字進む",
     "solution": "f:;,l",
@@ -427,8 +411,8 @@
     "title": "次の文へ",
     "solution": ")",
     "mode": "normal → normal",
-    "before": "[CURSOR]One. Two. Three.",
-    "after": "One. [CURSOR]Two. Three.",
+    "before": "One mi[CURSOR]ddle here. Two words here.",
+    "after": "One middle here. [CURSOR]Two words here.",
     "explanation": ") は次の文の先頭へ移動する。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
@@ -455,46 +439,12 @@
     "difficulty": 3
   },
   {
-    "id": "move_042",
-    "title": "5 単語先へ移動",
-    "solution": "5w",
-    "mode": "normal → normal",
-    "before": "[CURSOR]one two three four five six",
-    "after": "one two three four five [CURSOR]six",
-    "explanation": "数値プレフィックス付き w で複数単語先へ進める。",
-    "maxKeystrokes": 3,
-    "optimalKeystrokes": 2,
-    "tags": [
-      "movement",
-      "word",
-      "count"
-    ],
-    "difficulty": 2
-  },
-  {
-    "id": "move_045",
-    "title": "4 単語末尾へ",
-    "solution": "4e",
-    "mode": "normal → normal",
-    "before": "[CURSOR]one two three four five",
-    "after": "one two three fou[CURSOR]r five",
-    "explanation": "e も数値付きで複数回進められる。",
-    "maxKeystrokes": 3,
-    "optimalKeystrokes": 2,
-    "tags": [
-      "movement",
-      "word",
-      "count"
-    ],
-    "difficulty": 2
-  },
-  {
     "id": "move_049",
     "title": "前の文へ",
     "solution": "(",
     "mode": "normal → normal",
-    "before": "One. Two. [CURSOR]Three.",
-    "after": "One. [CURSOR]Two. Three.",
+    "before": "One. Two words here. [CURSOR]Three.",
+    "after": "One. [CURSOR]Two words here. Three.",
     "explanation": "( は前の文の先頭へ移動する。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
@@ -664,7 +614,7 @@
     "id": "move_062",
     "title": "Visual Line で次の行まで",
     "solution": "Vj",
-    "mode": "normal → visual",
+    "mode": "normal → visual_line",
     "before": "one\n[CURSOR]two\nthree",
     "after": "one\ntwo\n[CURSOR]three",
     "explanation": "行単位 Visual を始めて次の行まで広げるには Vj を使う。",
@@ -678,8 +628,8 @@
     "title": "前方検索",
     "solution": "/beta<CR>",
     "mode": "normal → normal",
-    "before": "[CURSOR]alpha beta gamma",
-    "after": "alpha [CURSOR]beta gamma",
+    "before": "[CURSOR]alphabeta gamma",
+    "after": "alpha[CURSOR]beta gamma",
     "explanation": "/beta<CR> で前方検索して一致箇所へ移動する。",
     "maxKeystrokes": 8,
     "optimalKeystrokes": 6,
@@ -708,8 +658,21 @@
     "after": "one [CURSOR]target\ntwo target\nthree target",
     "explanation": "?target<CR> で上方向へ検索し、n で同じ方向の前の一致へ進む。",
     "maxKeystrokes": 10,
-    "optimalKeystrokes": 8,
+    "optimalKeystrokes": 9,
     "tags": ["movement", "search"],
+    "difficulty": 3
+  },
+  {
+    "id": "move_066",
+    "title": "文字検索を逆に繰り返す",
+    "solution": "f(;,",
+    "mode": "normal → normal",
+    "before": "[CURSOR]call(foo)(bar)",
+    "after": "call[CURSOR](foo)(bar)",
+    "explanation": "f( で最初の ( へ移動し、; で次の一致、, で 1 つ前の一致へ戻れる。",
+    "maxKeystrokes": 6,
+    "optimalKeystrokes": 4,
+    "tags": ["movement", "find", "repeat"],
     "difficulty": 3
   }
 ]

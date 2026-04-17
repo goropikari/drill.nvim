@@ -56,7 +56,7 @@
     "after": "usernam[CURSOR]e",
     "explanation": "単語全体の置換には ciw が向いている。",
     "maxKeystrokes": 14,
-    "optimalKeystrokes": 11,
+    "optimalKeystrokes": 12,
     "tags": [
       "edit",
       "change"
@@ -122,7 +122,7 @@
     "after": "use[CURSOR]rname",
     "explanation": "カーソル位置の前に文字を入れるには i を使う。",
     "maxKeystrokes": 9,
-    "optimalKeystrokes": 5,
+    "optimalKeystrokes": 6,
     "tags": [
       "edit",
       "insert"
@@ -319,7 +319,7 @@
     "after": "lu[CURSOR]a",
     "explanation": "R は置換モードに入り、既存の文字を順に上書きする。",
     "maxKeystrokes": 8,
-    "optimalKeystrokes": 6,
+    "optimalKeystrokes": 5,
     "tags": [
       "edit",
       "replace"
@@ -399,7 +399,7 @@
     "after": "/[CURSOR]/    value",
     "explanation": "gI はインデントを無視して絶対行頭から挿入を始める。ここでは // だけを先頭に足す。",
     "maxKeystrokes": 9,
-    "optimalKeystrokes": 6,
+    "optimalKeystrokes": 5,
     "tags": [
       "edit",
       "insert"
@@ -572,6 +572,84 @@
     "maxKeystrokes": 5,
     "optimalKeystrokes": 3,
     "tags": ["edit", "case"],
+    "difficulty": 3
+  },
+  {
+    "id": "edit_038",
+    "title": "括弧の中身を置換",
+    "solution": "ci(new_value<Esc>",
+    "mode": "normal → normal",
+    "before": "call(ol[CURSOR]d_value)",
+    "after": "call(new_valu[CURSOR]e)",
+    "explanation": "ci( なら括弧の内側だけを消して、そのまま新しい内容に置き換えられる。",
+    "maxKeystrokes": 16,
+    "optimalKeystrokes": 13,
+    "tags": ["edit", "change", "textobject"],
+    "difficulty": 3
+  },
+  {
+    "id": "edit_039",
+    "title": "引用符ごと削除",
+    "solution": "da\"",
+    "mode": "normal → normal",
+    "before": "print([CURSOR]\"debug\")",
+    "after": "print([CURSOR])",
+    "explanation": "da\" で引用符を含む文字列全体をまとめて削除できる。",
+    "maxKeystrokes": 5,
+    "optimalKeystrokes": 3,
+    "tags": ["edit", "delete", "textobject"],
+    "difficulty": 3
+  },
+  {
+    "id": "edit_040",
+    "title": "単語と空白をまとめて削除",
+    "solution": "daw",
+    "mode": "normal → normal",
+    "before": "keep later re[CURSOR]move",
+    "after": "keep late[CURSOR]r",
+    "explanation": "行末の単語を消す場面では、daw なら手前の空白ごと削除できる。dw だと空白が 1 つ残る。",
+    "maxKeystrokes": 5,
+    "optimalKeystrokes": 3,
+    "tags": ["edit", "delete", "textobject"],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_041",
+    "title": "行を複製",
+    "solution": "yyp",
+    "mode": "normal → normal",
+    "before": "[CURSOR]alpha\nbeta",
+    "after": "alpha\n[CURSOR]alpha\nbeta",
+    "explanation": "yy で現在行を yank し、p で下に貼り付ける。",
+    "maxKeystrokes": 5,
+    "optimalKeystrokes": 3,
+    "tags": ["edit", "yank", "put", "line"],
+    "difficulty": 2
+  },
+  {
+    "id": "edit_042",
+    "title": "引用符の中身を置換",
+    "solution": "ci\"warn<Esc>",
+    "mode": "normal → normal",
+    "before": "print(\"deb[CURSOR]ug\")",
+    "after": "print(\"war[CURSOR]n\")",
+    "explanation": "ci\" を使うと引用符は残したまま中身だけ差し替えられる。",
+    "maxKeystrokes": 12,
+    "optimalKeystrokes": 8,
+    "tags": ["edit", "change", "textobject"],
+    "difficulty": 3
+  },
+  {
+    "id": "edit_043",
+    "title": "角括弧の中身を削除",
+    "solution": "di[",
+    "mode": "normal → normal",
+    "before": "items[ol[CURSOR]d_value]",
+    "after": "items[[CURSOR]]",
+    "explanation": "di[ なら角括弧そのものは残して中身だけを削除できる。",
+    "maxKeystrokes": 5,
+    "optimalKeystrokes": 3,
+    "tags": ["edit", "delete", "textobject"],
     "difficulty": 3
   }
 ]

@@ -16,7 +16,7 @@
 - Local progress persistence
 - Stats view
 - JSON-based problem authoring
-- 84 bundled exercises
+- 88 bundled exercises
 - English / Japanese problem text
 
 ## Installation
@@ -68,7 +68,7 @@ Each training session opens in its own tab with an editing scratch buffer, an in
 
 ## Data Format
 
-Problems live under `data/problems/*.json`. Both movement and editing problems are supported. Movement problems can include not only regular cursor motions, but also `find`, `search`, and `visual` style exercises.
+Problems live under `data/problems/*.json`. Both movement and editing problems are supported. Movement problems can include not only regular cursor motions, but also `find`, `search`, `sentence`, and `visual` style exercises. Editing problems can cover inserts, deletes, changes, text objects, case changes, and yank / put workflows.
 
 ```json
 {

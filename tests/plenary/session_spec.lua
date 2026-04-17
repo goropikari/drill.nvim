@@ -68,6 +68,34 @@ describe("drill.nvim regressions", function()
     assert.is_true(judge.is_success(problem, good_state))
   end)
 
+  it("requires ( for move_049", function()
+    start("move_049")
+    vim.cmd("normal! B")
+
+    local _, problem, bad_state = current_state("move_049")
+    assert.is_false(judge.is_success(problem, bad_state))
+
+    start("move_049")
+    vim.cmd("normal! (")
+
+    local _, _, good_state = current_state("move_049")
+    assert.is_true(judge.is_success(problem, good_state))
+  end)
+
+  it("requires ) for move_037", function()
+    start("move_037")
+    vim.cmd("normal! W")
+
+    local _, problem, bad_state = current_state("move_037")
+    assert.is_false(judge.is_success(problem, bad_state))
+
+    start("move_037")
+    vim.cmd("normal! )")
+
+    local _, _, good_state = current_state("move_037")
+    assert.is_true(judge.is_success(problem, good_state))
+  end)
+
   it("requires g~w for edit_021", function()
     start("edit_021")
     vim.cmd("normal! v$~")
@@ -80,5 +108,43 @@ describe("drill.nvim regressions", function()
 
     local _, _, good_state = current_state("edit_021")
     assert.is_true(judge.is_success(problem, good_state))
+  end)
+
+  it("supports reverse find repeat for move_066", function()
+    start("move_066")
+    vim.cmd("normal! f(;,")
+
+    local _, problem, state = current_state("move_066")
+    assert.is_true(judge.is_success(problem, state))
+  end)
+
+  it("supports da\" for edit_039", function()
+    start("edit_039")
+    vim.cmd([[normal! da"]])
+
+    local _, problem, state = current_state("edit_039")
+    assert.is_true(judge.is_success(problem, state))
+  end)
+
+  it("requires daw for edit_040", function()
+    start("edit_040")
+    vim.cmd("normal! dw")
+
+    local _, problem, bad_state = current_state("edit_040")
+    assert.is_false(judge.is_success(problem, bad_state))
+
+    start("edit_040")
+    vim.cmd("normal! daw")
+
+    local _, _, good_state = current_state("edit_040")
+    assert.is_true(judge.is_success(problem, good_state))
+  end)
+
+  it("supports yyp for edit_041", function()
+    start("edit_041")
+    vim.cmd("normal! yyp")
+
+    local _, problem, state = current_state("edit_041")
+    assert.is_true(judge.is_success(problem, state))
   end)
 end)
