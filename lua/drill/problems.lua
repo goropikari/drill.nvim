@@ -1,6 +1,11 @@
 local M = {}
 
 local cache = nil
+local type_order = {
+  move = 1,
+  edit = 2,
+  ex = 3,
+}
 
 local function plugin_root()
   local runtime = vim.api.nvim_get_runtime_file("lua/drill/init.lua", false)[1]
@@ -59,6 +64,8 @@ local function preprocess(problem)
     problem.type = "move"
   elseif problem.id:match("^edit_") then
     problem.type = "edit"
+  elseif problem.id:match("^ex_") then
+    problem.type = "ex"
   end
 
   -- Use title as description if missing
@@ -156,9 +163,9 @@ local function validate(problem)
     return true
   end
 
-  if problem.type == "edit" then
+  if problem.type == "edit" or problem.type == "ex" then
     if not has_lines(problem.initialContent) or not has_lines(problem.targetContent) then
-      return false, "edit problem requires initialContent and targetContent"
+      return false, ("%s problem requires initialContent and targetContent"):format(problem.type)
     end
     return true
   end
@@ -194,6 +201,11 @@ function M.load()
   end
 
   table.sort(problems, function(a, b)
+    local a_order = type_order[a.type] or math.huge
+    local b_order = type_order[b.type] or math.huge
+    if a_order ~= b_order then
+      return a_order < b_order
+    end
     return a.id < b.id
   end)
 

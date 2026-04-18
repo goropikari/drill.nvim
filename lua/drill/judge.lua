@@ -50,7 +50,7 @@ local function mode_matches(problem, state)
 end
 
 local function content_matches(problem, state)
-  local target = problem.type == "edit" and problem.targetContent or problem.content
+  local target = (problem.type == "edit" or problem.type == "ex") and problem.targetContent or problem.content
   return vim.deep_equal(state.lines, target)
 end
 
@@ -59,7 +59,7 @@ function M.is_success(problem, state)
     return false
   end
 
-  if problem.type == "edit" then
+  if problem.type == "edit" or problem.type == "ex" then
     return content_matches(problem, state)
   end
 

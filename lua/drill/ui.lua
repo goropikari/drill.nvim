@@ -207,7 +207,7 @@ function M.render_hud(session, problem)
 
   local function format_target(prob)
     local target_lines = {}
-    local content = prob.type == "edit" and prob.targetContent or prob.content
+    local content = (prob.type == "edit" or prob.type == "ex") and prob.targetContent or prob.content
     local cursor = prob.targetCursor
 
     for i, line in ipairs(content) do
@@ -223,10 +223,16 @@ function M.render_hud(session, problem)
 
   local lines = {
     i18n.t(session.settings, "problem", i18n.problem_title(problem, session.settings)),
-    i18n.problem_description(problem, session.settings),
-    "",
-    i18n.t(session.settings, "goal"),
   }
+
+  local description = i18n.problem_description(problem, session.settings)
+  local title = i18n.problem_title(problem, session.settings)
+  if description ~= title then
+    table.insert(lines, description)
+  end
+
+  table.insert(lines, "")
+  table.insert(lines, i18n.t(session.settings, "goal"))
 
   local target_info = format_target(problem)
   for _, line in ipairs(target_info) do

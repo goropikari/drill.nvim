@@ -1,0 +1,340 @@
+[
+  {
+    "id": "ex_001",
+    "title": "単一置換",
+    "solution": ":s/foo/bar/<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]foo foo baz",
+    "after": "[CURSOR]bar foo baz",
+    "explanation": ":s は現在行に対する置換コマンドで、g を付けないと最初の 1 件だけを置換する。1 行の中で最初の一致だけ直したいときの基本形になる。",
+    "maxKeystrokes": 14,
+    "optimalKeystrokes": 12,
+    "tags": [
+      "ex",
+      "substitute"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ex_002",
+    "title": "行内をすべて置換",
+    "solution": ":s/foo/bar/g<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]foo foo baz",
+    "after": "[CURSOR]bar bar baz",
+    "explanation": ":s に g フラグを付けると、現在行の最初の 1 件ではなく全一致を置換できる。同じ行に同じ区切りや単語が何度も出てくるときに使う。",
+    "maxKeystrokes": 16,
+    "optimalKeystrokes": 13,
+    "tags": [
+      "ex",
+      "substitute",
+      "global"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ex_003",
+    "title": "バッファ全体を置換",
+    "solution": ":%s/foo/bar/g<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]foo one foo\nkeep two\nfoo three foo",
+    "after": "bar one bar\nkeep two\n[CURSOR]bar three bar",
+    "explanation": "% はバッファ全体を意味する範囲指定で、g は各行の全一致を置換するフラグ。:%s/.../.../g にすると、複数行にまたがる同じ文字列をまとめて置換できる。",
+    "maxKeystrokes": 18,
+    "optimalKeystrokes": 14,
+    "tags": [
+      "ex",
+      "substitute",
+      "global"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ex_004",
+    "title": "行を昇順に並べ替え",
+    "solution": ":sort<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]pear\napple\norange",
+    "after": "[CURSOR]apple\norange\npear",
+    "explanation": ":sort は対象範囲の行を辞書順に並べ替える。ログや一覧を素早く見やすくしたいときに、そのまま現在範囲へ適用できる。",
+    "maxKeystrokes": 8,
+    "optimalKeystrokes": 6,
+    "tags": [
+      "ex",
+      "sort"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ex_005",
+    "title": "行を降順に並べ替え",
+    "solution": ":sort!<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]pear\napple\norange",
+    "after": "[CURSOR]pear\norange\napple",
+    "explanation": ":sort! は :sort の逆順版で、同じ並べ替えを降順で行う。! は Ex コマンドで動作を反転させる典型的な書き方として覚えやすい。",
+    "maxKeystrokes": 9,
+    "optimalKeystrokes": 7,
+    "tags": [
+      "ex",
+      "sort"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ex_006",
+    "title": "選択範囲だけ並べ替え",
+    "solution": "Vj:'<,'>sort<CR>",
+    "mode": "normal → normal",
+    "before": "keep top\n[CURSOR]pear\napple\nkeep bottom",
+    "after": "keep top\n[CURSOR]apple\npear\nkeep bottom",
+    "explanation": "Visual で行を選んでから :sort を実行すると、その選択範囲にだけ '<,'> の範囲が付いて並べ替えられる。バッファ全体ではなく一部分だけ操作したいときの基本形。",
+    "maxKeystrokes": 16,
+    "optimalKeystrokes": 14,
+    "tags": [
+      "ex",
+      "sort",
+      "visual",
+      "range"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ex_007",
+    "title": "条件に合う行を削除",
+    "solution": ":g/drop/d<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]keep alpha\ndrop beta\nkeep gamma\ndrop delta",
+    "after": "keep alpha\n[CURSOR]keep gamma",
+    "explanation": ":g/pattern/cmd は、pattern に一致したすべての行に cmd を実行する。ここでは drop を含む行だけを d でまとめて削除している。",
+    "maxKeystrokes": 16,
+    "optimalKeystrokes": 10,
+    "tags": [
+      "ex",
+      "global",
+      "delete"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ex_008",
+    "title": "残したい行だけを素早く残す",
+    "solution": ":v/^k/d<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]keep alpha\nxray beta\nkeep gamma\nyellow delta\nkeep epsilon",
+    "after": "keep alpha\nkeep gamma\n[CURSOR]keep epsilon",
+    "explanation": ":v は :g の逆で、パターンに一致しない行にコマンドを実行する。消したい側より残したい側の条件が短く書けるなら、否定側から絞るほうが入力も短くなる。",
+    "maxKeystrokes": 8,
+    "optimalKeystrokes": 8,
+    "tags": [
+      "ex",
+      "global",
+      "delete",
+      "shorter-v"
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "ex_009",
+    "title": "部分一致する行をまとめて削除",
+    "solution": ":g/drop/d<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]keep alpha\nraindrop memo\nkeep beta\ndrop zone\ndropout note",
+    "after": "keep alpha\n[CURSOR]keep beta",
+    "explanation": ":g/pattern/cmd の pattern は正規表現なので、drop と書くと行頭に限らず部分一致した行が対象になる。語の途中に現れる raindrop や dropout もまとめて消したいときに使える。",
+    "maxKeystrokes": 12,
+    "optimalKeystrokes": 10,
+    "tags": [
+      "ex",
+      "global",
+      "delete",
+      "partial-match"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ex_010",
+    "title": "単語として一致する行だけ削除",
+    "solution": ":g/\\<drop\\>/d<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]keep alpha\nraindrop memo\ndrop zone\nkeep beta\ndropout note",
+    "after": "keep alpha\nraindrop memo\n[CURSOR]keep beta\ndropout note",
+    "explanation": "単語としての drop だけに一致させたいときは、単語境界の \\< と \\> を使う。部分一致のままだと raindrop や dropout まで消えてしまう場面で有効。",
+    "maxKeystrokes": 16,
+    "optimalKeystrokes": 14,
+    "tags": [
+      "ex",
+      "global",
+      "delete",
+      "word-boundary"
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "ex_011",
+    "title": "重複を除いて並べ替え",
+    "solution": ":sort u<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]pear\napple\npear\norange\napple",
+    "after": "[CURSOR]apple\norange\npear",
+    "explanation": ":sort u の u は unique で、並べ替えと同時に重複行を 1 つにまとめる。同じ値が何度も並ぶ一覧を整えたいときに便利。",
+    "maxKeystrokes": 10,
+    "optimalKeystrokes": 8,
+    "tags": [
+      "ex",
+      "sort",
+      "unique"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "ex_012",
+    "title": "全行の末尾に ; を追加",
+    "solution": ":%normal A;<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]let a = 1\nlet b = 2",
+    "after": "let a = 1;\nlet b = 2[CURSOR];",
+    "explanation": ":normal は Ex からノーマルモードのキー列を実行するコマンドで、% を付けると全行に同じ操作を流せる。複数行へ同じ編集を一気に当てたいときの定番。",
+    "maxKeystrokes": 15,
+    "optimalKeystrokes": 12,
+    "tags": [
+      "ex",
+      "normal"
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "ex_014",
+    "title": "現在行を先頭へ移動",
+    "solution": ":move 0<CR>",
+    "mode": "normal → normal",
+    "before": "alpha\n[CURSOR]beta\ngamma",
+    "after": "[CURSOR]beta\nalpha\ngamma",
+    "explanation": ":move {address} は現在行や指定範囲を別の場所へ移動する。0 を指定すると 1 行目の前、つまりファイル先頭へ送れる。",
+    "maxKeystrokes": 10,
+    "optimalKeystrokes": 8,
+    "tags": [
+      "ex",
+      "move"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ex_015",
+    "title": "現在行を末尾へ複製",
+    "solution": ":t$<CR>",
+    "mode": "normal → normal",
+    "before": "alpha\n[CURSOR]beta\ngamma",
+    "after": "alpha\nbeta\ngamma\n[CURSOR]beta",
+    "explanation": ":t は :copy の短縮形で、対象行を消さずに複製する。$ は最終行を指すので、:t$ で現在行を末尾へコピーできる。",
+    "maxKeystrokes": 8,
+    "optimalKeystrokes": 5,
+    "tags": [
+      "ex",
+      "copy"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ex_016",
+    "title": "2 行目と 3 行目を結合",
+    "solution": ":2,3join<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]keep\nleft\nright\nend",
+    "after": "keep\n[CURSOR]left right\nend",
+    "explanation": ":join は複数行を 1 行へ連結するコマンドで、2,3 のように範囲を付けるとその行だけを結合できる。空白を入れて自然な 1 行にまとめたいときに使う。",
+    "maxKeystrokes": 12,
+    "optimalKeystrokes": 9,
+    "tags": [
+      "ex",
+      "join",
+      "range"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ex_017",
+    "title": "式の結果を下に挿入",
+    "solution": ":put ='beta'<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]alpha\ngamma",
+    "after": "alpha\n[CURSOR]beta\ngamma",
+    "explanation": ":put はレジスタや式の結果を現在行の下へ挿入する。= を付けると式レジスタになり、その場で評価した文字列をそのまま差し込める。",
+    "maxKeystrokes": 16,
+    "optimalKeystrokes": 13,
+    "tags": [
+      "ex",
+      "put",
+      "expression"
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "ex_018",
+    "title": "コマンド出力を下に読み込む",
+    "solution": ":read !printf 'beta\\n'<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]alpha\ngamma",
+    "after": "alpha\n[CURSOR]beta\ngamma",
+    "explanation": ":read !cmd は外部コマンドの標準出力を現在行の下へ読み込む。固定文字列の挿入だけでなく、CLI の出力を編集バッファへ取り込むときにも応用できる。",
+    "maxKeystrokes": 28,
+    "optimalKeystrokes": 23,
+    "tags": [
+      "ex",
+      "read",
+      "shell"
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "ex_019",
+    "title": "区切り文字をすべて置換",
+    "solution": ":s/,/;/g<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]red,green,blue",
+    "after": "[CURSOR]red;green;blue",
+    "explanation": "現在行の区切り文字が複数回出るときは、:s に g フラグを付けて全一致を置換する。CSV 風の区切り変更や記号の統一でよく使う形。",
+    "maxKeystrokes": 12,
+    "optimalKeystrokes": 10,
+    "tags": [
+      "ex",
+      "substitute",
+      "global"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "ex_020",
+    "title": "filter で行を並べ替え",
+    "solution": ":%!sort<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]pear\napple\norange",
+    "after": "[CURSOR]apple\norange\npear",
+    "explanation": ":%!cmd はバッファ全体を外部コマンド cmd に通し、その標準出力で置き換える filter 形式。既存の Unix コマンドをそのまま編集に流用できる。",
+    "maxKeystrokes": 10,
+    "optimalKeystrokes": 8,
+    "tags": [
+      "ex",
+      "filter",
+      "shell"
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "ex_021",
+    "title": "filter で大文字に変換",
+    "solution": ":%!tr '[:lower:]' '[:upper:]'<CR>",
+    "mode": "normal → normal",
+    "before": "[CURSOR]alpha\nbeta",
+    "after": "[CURSOR]ALPHA\nBETA",
+    "explanation": ":%!tr ... も filter の一種で、バッファ全体を外部コマンドへ渡して結果で置き換える。整形や変換をシェルコマンドへ任せたいときの基本パターン。",
+    "maxKeystrokes": 34,
+    "optimalKeystrokes": 30,
+    "tags": [
+      "ex",
+      "filter",
+      "shell"
+    ],
+    "difficulty": 5
+  }
+]

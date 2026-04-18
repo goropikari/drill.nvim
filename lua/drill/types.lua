@@ -4,7 +4,7 @@
 
 ---@class VimDrillProblem
 ---@field id string
----@field type "move"|"edit"
+---@field type "move"|"edit"|"ex"
 ---@field title string
 ---@field description string
 ---@field solution string

@@ -6,12 +6,14 @@ local i18n = require("drill.i18n")
 local M = {}
 
 local ns = vim.api.nvim_create_namespace("drill_session")
+local augroup = vim.api.nvim_create_augroup("drill_session", { clear = true })
 
 local state = {
   active = nil,
 }
 
 local finish
+local record_key
 
 local synthetic_expansions = {
   x = { "d", "l" },
@@ -21,6 +23,10 @@ local synthetic_expansions = {
   D = { "d", "$" },
   C = { "c", "$" },
 }
+
+local function split_chars(text)
+  return vim.split(text, "", { plain = true, trimempty = true })
+end
 
 local function key_label(key)
   return vim.fn.keytrans(key)
@@ -35,10 +41,31 @@ local function leader_label()
 end
 
 local function buffer_lines(problem)
-  if problem.type == "edit" then
+  if problem.type == "edit" or problem.type == "ex" then
     return vim.deepcopy(problem.initialContent)
   end
   return vim.deepcopy(problem.content)
+end
+
+local function is_ex_problem(session)
+  local problem = session and problems.get(session.problemId)
+  return problem ~= nil and problem.type == "ex"
+end
+
+local function record_text(session, text)
+  for _, char in ipairs(split_chars(text)) do
+    record_key(session, char)
+  end
+end
+
+local function common_prefix_len(left, right)
+  local limit = math.min(#left, #right)
+  for index = 1, limit do
+    if left:sub(index, index) ~= right:sub(index, index) then
+      return index - 1
+    end
+  end
+  return limit
 end
 
 local function set_cursor(winid, cursor)
@@ -85,6 +112,8 @@ local function evaluate_current(app)
     return
   end
 
+  current.ex_command_executing = false
+
   local problem = problems.get(current.problemId)
   if not problem then
     return
@@ -102,7 +131,7 @@ local function evaluate_current(app)
   end
 end
 
-local function record_key(session, label)
+record_key = function(session, label)
   session.keystrokeCount = session.keystrokeCount + 1
   table.insert(session.keystrokes, label)
   if label:match("^%d$") then
@@ -185,6 +214,12 @@ function M.reset(app)
   set_cursor(session.winid, problem.initialCursor)
   session.keystrokes = {}
   session.keystrokeCount = 0
+  session.pending_leader = nil
+  session.pending_count_prefix = nil
+  session.pending_internal_count_echo = nil
+  session.ex_cmdline_active = false
+  session.ex_cmdline_prev = nil
+  session.ex_command_executing = false
   session.isDirty = false
   session.gaveUp = false
   session.finished = false
@@ -253,6 +288,9 @@ function M.start(app, problem)
     pending_leader = nil,
     pending_count_prefix = nil,
     pending_internal_count_echo = nil,
+    ex_cmdline_active = false,
+    ex_cmdline_prev = nil,
+    ex_command_executing = false,
     keystrokeCount = 0,
     isDirty = false,
     gaveUp = false,
@@ -288,9 +326,14 @@ function M.attach(app)
     end
 
     local in_cmdline = mode_info.mode:sub(1, 1) == "c"
+    local ex_problem = is_ex_problem(session)
     if in_cmdline then
       local cmdtype = vim.fn.getcmdtype()
-      if cmdtype ~= "/" and cmdtype ~= "?" then
+      if cmdtype == ":" then
+        if not ex_problem then
+          return
+        end
+      elseif cmdtype ~= "/" and cmdtype ~= "?" then
         return
       end
     end
@@ -303,6 +346,18 @@ function M.attach(app)
     local leader = leader_label()
 
     if label:match("^<t_.*>$") then
+      return
+    end
+
+    if ex_problem and session.ex_command_executing and not in_cmdline then
+      return
+    end
+
+    if in_cmdline and ex_problem then
+      if not session.ex_cmdline_active and label == ":" then
+        session.ex_cmdline_active = true
+        record_key(session, label)
+      end
       return
     end
 
@@ -363,6 +418,71 @@ function M.attach(app)
       evaluate_current(app)
     end)
   end, ns)
+
+  vim.api.nvim_create_autocmd("CmdlineLeave", {
+    group = augroup,
+    callback = function(args)
+      local session = state.active
+      if not session or session.finished or not is_ex_problem(session) or args.match ~= ":" then
+        return
+      end
+
+      if session.ex_cmdline_active then
+        record_key(session, "<CR>")
+      end
+      session.ex_cmdline_active = false
+      session.ex_cmdline_prev = nil
+      session.ex_command_executing = true
+      vim.schedule(function()
+        evaluate_current(app)
+      end)
+    end,
+  })
+
+  vim.api.nvim_create_autocmd("CmdlineEnter", {
+    group = augroup,
+    callback = function(args)
+      local session = state.active
+      if not session or session.finished or not is_ex_problem(session) or args.match ~= ":" then
+        return
+      end
+
+      session.ex_cmdline_active = true
+      session.ex_cmdline_prev = vim.fn.getcmdline()
+    end,
+  })
+
+  vim.api.nvim_create_autocmd("CmdlineChanged", {
+    group = augroup,
+    callback = function(args)
+      local session = state.active
+      if not session or session.finished or not is_ex_problem(session) or args.match ~= ":" or not session.ex_cmdline_active then
+        return
+      end
+
+      local previous = session.ex_cmdline_prev or ""
+      local current = vim.fn.getcmdline()
+
+      if (previous == "" or previous == ":") and current == ":'<,'>" then
+        session.ex_cmdline_prev = current
+        return
+      end
+
+      local prefix_len = common_prefix_len(previous, current)
+
+      if #previous > prefix_len then
+        for _ = prefix_len + 1, #previous do
+          record_key(session, "<BS>")
+        end
+      end
+
+      if #current > prefix_len then
+        record_text(session, current:sub(prefix_len + 1))
+      end
+
+      session.ex_cmdline_prev = current
+    end,
+  })
 end
 
 return M
