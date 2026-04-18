@@ -8,15 +8,14 @@
 
 ## Features
 
-- 問題一覧表示
-- 専用 scratch buffer 上での学習セッション
+- 移動・編集・Ex コマンド問題に対応
+- JSON 定義の同梱 106 問
+- `snacks.nvim` があれば picker を利用
+- 専用タブ + scratch buffer + サイド HUD の学習 UI
 - 入力ごとの自動判定
-- `/` / `?` 検索入力を含むキーストローク計測
-- S / A / F ランク計算
-- 進捗のローカル保存
-- 統計表示
-- JSON ベースの問題追加
-- 同梱 88 問
+- count、`/` / `?` 検索、Ex 問題の `:` コマンドライン編集を含むキーストローク計測
+- S / A / F ランク計算と問題ごとのベスト記録
+- 進捗のローカル保存と統計表示
 - 問題文の英語 / 日本語切り替え
 
 ## Installation
@@ -32,10 +31,12 @@
 }
 ```
 
+`snacks.nvim` が入っていれば問題選択に `snacks.picker` を使い、なければ `vim.ui.select` にフォールバックします。
+
 ## Commands
 
 - `:DrillStart`
-  問題一覧を開きます。`snacks.nvim` が使える場合は picker を使い、なければ `vim.ui.select` にフォールバックします。
+  問題一覧を開きます。
 - `:DrillStart {problem_id}`
   指定した問題を開始します。
 - `:DrillProblems`
@@ -51,24 +52,38 @@
 - `:DrillNext`
   次の問題を開始します。
   最後の問題では先頭へ戻らず、その場で停止します。
+- `:DrillClearProgress`
+  確認後、保存済みの進捗をすべて削除します。
 - `:DrillLang {auto|ja|en}`
   問題文の表示言語を切り替えます。
+
+互換用エイリアスとして `:VimDrillStart`, `:VimDrillProblems`, `:VimDrillStats`, `:VimDrillReset`, `:VimDrillGiveUp`, `:VimDrillNext`, `:VimDrillLang` も使えます。
 
 ## Session UI
 
 学習セッションでは専用タブに編集用 scratch buffer が開き、右側に情報ペイン、判定後は下側に結果ペインが表示されます。floating window は使いません。
 
 - 問題タイトル
-- 説明と目標
+- 説明と目標状態プレビュー
 - 現在モード
 - 現在タイプ数
 - 残りタイプ数
 - 最近の入力履歴
-- `:DrillGiveUp` / `:DrillReset` / `:DrillNext` の導線
+- `:DrillProblems` / `:DrillGiveUp` / `:DrillReset` / `:DrillNext` の導線
+- 問題 ID・タイトル・キー数・現在モードを表示する statusline
 
 ## Data Format
 
-問題は `data/problems/*.json` に配置します。移動問題と編集問題の両方に対応しています。移動問題には通常のカーソル移動に加えて、`find`、`search`、`sentence`、`visual` 系の課題も含められます。編集問題では挿入、削除、変更、text object、大小文字変換、yank / put まで扱えます。
+問題は `data/problems/*.json` に配置します。`drill.nvim` はこのディレクトリ内の JSON 配列をすべて読み込み、`move` / `edit` / `ex` の順と id 順で整列します。
+
+- `move`
+  バッファ内容は変えず、カーソル位置とモードの一致を判定
+- `edit`
+  `initialContent` から `targetContent` への編集を判定
+- `ex`
+  `:s` や `:sort` のようなコマンドライン操作を判定
+
+移動問題には通常のカーソル移動に加えて、`find`、`search`、`sentence`、`visual` 系の課題も含められます。編集問題では挿入、削除、変更、text object、大小文字変換、yank / put まで扱えます。
 
 ```json
 {
@@ -90,7 +105,30 @@
 }
 ```
 
-同梱問題では短縮形式として、`before` / `after` に `[CURSOR]` を埋め込む書き方や `mode: "normal → normal"` のような記法も使えます。
+`edit` と `ex` では `initialContent` / `targetContent` を使い、`move` では `content` を使います。
+
+同梱問題では短縮形式として次の記法も使えます。
+
+- `[CURSOR]` を埋め込んだ `before` / `after`
+- `mode: "normal → normal"` のような開始モード / 到達モードの一括記述
+- `move_`, `edit_`, `ex_` の id 接頭辞からの `type` 自動判定
+
+```json
+{
+  "id": "ex_004",
+  "type": "ex",
+  "title": "行を昇順に並べ替え",
+  "solution": ":sort<CR>",
+  "mode": "normal → normal",
+  "before": "[CURSOR]pear\napple\norange",
+  "after": "[CURSOR]apple\norange\npear",
+  "explanation": "行を昇順に並べ替えるには :sort を使う。",
+  "maxKeystrokes": 8,
+  "optimalKeystrokes": 6,
+  "tags": ["ex", "sort"],
+  "difficulty": 2
+}
+```
 
 ## Progress Storage
 
@@ -99,7 +137,9 @@
 - `stdpath("data")/drill/progress.json`
 - `stdpath("state")/drill/settings.json`
 
-`settings.json` には表示言語設定も保存されます。`language = "auto"` の場合は `LC_ALL`, `LC_MESSAGES`, `LANG` から自動判定します。
+`progress.json` には試行回数、クリア回数、最新ランク、ベストランク、ベストキー数、最後に開いた問題が保存されます。`settings.json` には表示言語と UI 設定が保存されます。
+
+`language = "auto"` の場合は `LC_ALL`, `LC_MESSAGES`, `LANG` から自動判定します。
 
 ## Development
 

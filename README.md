@@ -8,15 +8,14 @@
 
 ## Features
 
-- Browse bundled problems
-- Practice in a dedicated scratch-buffer session
+- Movement, editing, and Ex command practice
+- 106 bundled exercises defined in JSON
+- Problem picker with optional `snacks.nvim` integration
+- Dedicated tab-based scratch session with side HUD
 - Automatic evaluation after each input
-- Keystroke counting including `/` and `?` searches
-- S / A / F rank calculation
-- Local progress persistence
-- Stats view
-- JSON-based problem authoring
-- 88 bundled exercises
+- Keystroke counting including counts, `/` and `?` searches, and `:` command-line edits for Ex problems
+- S / A / F rank calculation and per-problem best tracking
+- Local progress persistence and stats view
 - English / Japanese problem text
 
 ## Installation
@@ -32,10 +31,12 @@
 }
 ```
 
+If `snacks.nvim` is installed, `drill.nvim` uses `snacks.picker` for problem selection. Otherwise it falls back to `vim.ui.select`.
+
 ## Commands
 
 - `:DrillStart`
-  Open the problem list. If `snacks.nvim` is available, `drill.nvim` uses its picker and falls back to `vim.ui.select` otherwise.
+  Open the problem list.
 - `:DrillStart {problem_id}`
   Start a specific problem.
 - `:DrillProblems`
@@ -51,24 +52,38 @@
 - `:DrillNext`
   Start the next problem.
   At the last problem, it stops instead of wrapping to the beginning.
+- `:DrillClearProgress`
+  Clear all recorded progress after confirmation.
 - `:DrillLang {auto|ja|en}`
   Change the problem text language.
+
+Legacy aliases are also available: `:VimDrillStart`, `:VimDrillProblems`, `:VimDrillStats`, `:VimDrillReset`, `:VimDrillGiveUp`, `:VimDrillNext`, and `:VimDrillLang`.
 
 ## Session UI
 
 Each training session opens in its own tab with an editing scratch buffer, an information pane on the right, and a result pane below after evaluation. It does not use floating windows.
 
 - Problem title
-- Description and goal
+- Description and target state preview
 - Current mode
 - Current keystroke count
 - Remaining keystrokes
 - Recent input history
-- Shortcuts for `:DrillGiveUp`, `:DrillReset`, and `:DrillNext`
+- Shortcuts for `:DrillProblems`, `:DrillGiveUp`, `:DrillReset`, and `:DrillNext`
+- Statusline showing problem id, title, keys, and current mode
 
 ## Data Format
 
-Problems live under `data/problems/*.json`. Both movement and editing problems are supported. Movement problems can include not only regular cursor motions, but also `find`, `search`, `sentence`, and `visual` style exercises. Editing problems can cover inserts, deletes, changes, text objects, case changes, and yank / put workflows.
+Problems live under `data/problems/*.json`. `drill.nvim` loads every JSON array in that directory and sorts problems by type (`move`, `edit`, `ex`) and id.
+
+- `move`
+  Cursor / mode goals on unchanged buffer content
+- `edit`
+  Buffer-editing exercises with `initialContent` and `targetContent`
+- `ex`
+  Command-line exercises such as `:s` and `:sort`
+
+Movement problems can include not only regular cursor motions, but also `find`, `search`, `sentence`, and `visual` style exercises. Editing problems can cover inserts, deletes, changes, text objects, case changes, and yank / put workflows.
 
 ```json
 {
@@ -90,7 +105,30 @@ Problems live under `data/problems/*.json`. Both movement and editing problems a
 }
 ```
 
-The bundled problem set also supports a shorthand format using `before` / `after` with embedded `[CURSOR]` markers and mode strings such as `normal → normal`.
+For `edit` and `ex` problems, use `initialContent` and `targetContent`. `move` problems use `content`.
+
+The bundled problem set also supports a shorthand format using:
+
+- `before` / `after` with embedded `[CURSOR]` markers
+- `mode: "initial → target"` strings such as `normal → normal`
+- implicit `type` detection from id prefixes such as `move_`, `edit_`, and `ex_`
+
+```json
+{
+  "id": "ex_004",
+  "type": "ex",
+  "title": "Sort lines ascending",
+  "solution": ":sort<CR>",
+  "mode": "normal → normal",
+  "before": "[CURSOR]pear\napple\norange",
+  "after": "[CURSOR]apple\norange\npear",
+  "explanation": "Use :sort to reorder the selected lines in ascending order.",
+  "maxKeystrokes": 8,
+  "optimalKeystrokes": 6,
+  "tags": ["ex", "sort"],
+  "difficulty": 2
+}
+```
 
 ## Progress Storage
 
@@ -99,7 +137,9 @@ Progress and settings are stored in:
 - `stdpath("data")/drill/progress.json`
 - `stdpath("state")/drill/settings.json`
 
-`settings.json` also stores the display language. When `language = "auto"`, `drill.nvim` resolves it from `LC_ALL`, `LC_MESSAGES`, or `LANG`.
+`progress.json` stores attempts, clears, last rank, best rank, best keystrokes, and the last played problem. `settings.json` stores the display language and UI preferences.
+
+When `language = "auto"`, `drill.nvim` resolves it from `LC_ALL`, `LC_MESSAGES`, or `LANG`.
 
 ## Development
 
