@@ -6,7 +6,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]alpha beta gamma",
     "after": "alpha [CURSOR]beta gamma",
-    "explanation": "次の単語先頭へ移動するには w を使う。",
+    "explanation": "w は次の単語先頭へ進む基本移動で、単語単位で前へ進みたいときの基準になる。文字を1つずつ追うより、単語境界を使うほうがコードや文章を速く読める。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
     "tags": [
@@ -22,7 +22,7 @@
     "mode": "normal → normal",
     "before": "alpha beta [CURSOR]gamma",
     "after": "alpha [CURSOR]beta gamma",
-    "explanation": "前の単語先頭へ戻るには b を使う。",
+    "explanation": "b は前の単語先頭へ戻る移動で、直前の識別子や引数へ戻りたいときの基本になる。w の逆方向版として覚えると往復しやすい。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
     "tags": [
@@ -38,7 +38,7 @@
     "mode": "normal → normal",
     "before": "alpha [CURSOR]beta gamma",
     "after": "alpha bet[CURSOR]a gamma",
-    "explanation": "単語末尾へ移動するには e を使う。",
+    "explanation": "e は単語末尾へ移動する。単語の終わりにある記号の直前まで行きたいときや、末尾基準で編集を始めたいときに使いやすい。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
     "tags": [
@@ -54,7 +54,7 @@
     "mode": "normal → normal",
     "before": "value = cu[CURSOR]rrent_sum",
     "after": "[CURSOR]value = current_sum",
-    "explanation": "行頭に移動するには 0 を使う。",
+    "explanation": "0 は行の絶対先頭へ移動する。インデントも含めた本当の1文字目へ飛ぶので、空白を含めて行頭から見直したいときに向いている。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
     "tags": [
@@ -70,7 +70,7 @@
     "mode": "normal → normal",
     "before": "    padded_v[CURSOR]alue = 1",
     "after": "    [CURSOR]padded_value = 1",
-    "explanation": "最初の非空白文字へは ^ を使う。",
+    "explanation": "^ は行頭の空白を飛ばして最初の非空白文字へ移動する。コードではインデントを無視して内容の先頭へ行きたい場面が多いので、0 と使い分ける価値が大きい。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
     "tags": [
@@ -86,7 +86,7 @@
     "mode": "normal → normal",
     "before": "h[CURSOR]ello world",
     "after": "hello worl[CURSOR]d",
-    "explanation": "行末に移動するには $ を使う。",
+    "explanation": "$ は現在行の末尾へ移動する。行末追記や D / C のような行末基準の編集につながる基本移動。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
     "tags": [
@@ -102,7 +102,7 @@
     "mode": "normal → normal",
     "before": "red\n[CURSOR]green\nblue",
     "after": "red\ngreen\n[CURSOR]blue",
-    "explanation": "下の行に移動するには j を使う。",
+    "explanation": "j は1行下へ移動する。縦方向の最小単位なので、数を付けた 4j などの基礎にもなる。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
     "tags": [
@@ -118,7 +118,7 @@
     "mode": "normal → normal",
     "before": "red\ngreen\n[CURSOR]blue",
     "after": "red\n[CURSOR]green\nblue",
-    "explanation": "上の行に移動するには k を使う。",
+    "explanation": "k は1行上へ移動する。j の逆方向で、段落や複数行操作の前に位置を整える基本になる。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
     "tags": [
@@ -134,7 +134,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]call(value)",
     "after": "call[CURSOR](value)",
-    "explanation": "現在行で指定文字へ直接移動するには f を使う。",
+    "explanation": "f{char} は現在行の中で文字を前方検索し、その文字の上へ直接移動する。単語移動より狭い範囲を素早く狙いたいときに強い。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
     "tags": [
@@ -150,7 +150,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]path/to/file",
     "after": "pat[CURSOR]h/to/file",
-    "explanation": "指定文字の直前へ止めるには t を使う。",
+    "explanation": "t{char} は指定文字の直前で止まる。f と違って文字そのものには乗らないので、括弧や区切り記号の内側へ入りたいときに使いやすい。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
     "tags": [
@@ -166,7 +166,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]vim",
     "after": "v[CURSOR]im",
-    "explanation": "右へ 1 文字進むには l を使う。",
+    "explanation": "l は右へ1文字動く最小単位の横移動。細かい補正には便利だが、長距離では単語移動や文字検索のほうが効率的。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
     "tags": [
@@ -182,7 +182,7 @@
     "mode": "normal → normal",
     "before": "vi[CURSOR]m",
     "after": "v[CURSOR]im",
-    "explanation": "左へ 1 文字戻るには h を使う。",
+    "explanation": "h は左へ1文字動く最小単位の横移動。行内で少しだけ戻したいときの微調整として使う。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
     "tags": [
@@ -198,7 +198,7 @@
     "mode": "normal → normal",
     "before": "foo/bar/ba[CURSOR]z",
     "after": "foo/bar[CURSOR]/baz",
-    "explanation": "現在位置より左側の文字を探すには F を使う。",
+    "explanation": "F{char} は現在行の中で文字を後方検索し、その文字の上へ戻る。f の逆方向版で、左側にある記号へ一気に戻りたいときに便利。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
     "tags": [
@@ -214,7 +214,7 @@
     "mode": "normal → normal",
     "before": "foo/bar/ba[CURSOR]z",
     "after": "foo/bar/[CURSOR]baz",
-    "explanation": "現在位置より左側にある指定文字の直後へ止めるには T を使う。",
+    "explanation": "T{char} は指定文字の直後で止まる後方移動。F と違って文字そのものには乗らず、記号のすぐ内側へ戻りたいときに向いている。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
     "tags": [
@@ -230,7 +230,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]a(b)c(d)",
     "after": "a(b)c[CURSOR](d)",
-    "explanation": "直前の f 検索を同じ方向へ繰り返すには ; を使う。",
+    "explanation": "; は直前の f / t / F / T を同じ方向に繰り返す。次の同種の文字へ連続で飛べるので、同じ記号が並ぶ行で特に強い。",
     "maxKeystrokes": 5,
     "optimalKeystrokes": 3,
     "tags": [
@@ -246,7 +246,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]alpha beta gamma delta epsilon",
     "after": "alpha beta gamma delta [CURSOR]epsilon",
-    "explanation": "複数単語をまとめて進むには数値プレフィックスを使える。",
+    "explanation": "移動コマンドの前に数を付けると、その回数だけまとめて実行できる。4w は w を4回繰り返すのと同じで、長い移動を短い入力に圧縮できる。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 2,
     "tags": [
@@ -263,7 +263,7 @@
     "mode": "normal → normal",
     "before": "alpha beta gamma delta epsilon [CURSOR]zeta",
     "after": "alpha [CURSOR]beta gamma delta epsilon",
-    "explanation": "数値プレフィックスで b をまとめて繰り返せる。",
+    "explanation": "4b は b を4回分まとめて実行する後方移動。前に戻る距離がはっきりしているなら、1回ずつ打つより count を使うほうが安定して速い。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 2,
     "tags": [
@@ -280,7 +280,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]abcdefgh",
     "after": "abcde[CURSOR]fgh",
-    "explanation": "数値プレフィックス付きの l でまとめて進める。",
+    "explanation": "5l は右移動に count を付けた形で、文字単位の細かい移動でも回数が分かっていれば一気に進める。h / l にも count が乗ることを覚える練習になる。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 2,
     "tags": [
@@ -297,7 +297,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]red\ngreen\nblue\nwhite\nblack\nyellow",
     "after": "red\ngreen\nblue\nwhite\n[CURSOR]black\nyellow",
-    "explanation": "数値プレフィックス付き j で複数行下へ移動できる。",
+    "explanation": "4j は4行下へ移動する。縦移動でも count が使えるので、複数行離れた場所へ一定距離で移るときに便利。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 2,
     "tags": [
@@ -314,7 +314,7 @@
     "mode": "normal → normal",
     "before": "red\ngreen\nblue\nwhite\nblack\n[CURSOR]yellow",
     "after": "red\n[CURSOR]green\nblue\nwhite\nblack\nyellow",
-    "explanation": "数値プレフィックス付き k で複数行上へ移動できる。",
+    "explanation": "4k は4行上へ移動する。j と同じく count を付けることで、繰り返し入力を減らして目的行へ直接戻れる。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 2,
     "tags": [
@@ -331,7 +331,7 @@
     "mode": "normal → normal",
     "before": "one two [CURSOR]three",
     "after": "one tw[CURSOR]o three",
-    "explanation": "ge は前の単語の末尾へ戻る。",
+    "explanation": "ge は前の単語の末尾へ戻る。b が前の先頭へ戻るのに対して、ge は終端基準で止まりたいときに使う。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
     "tags": [
@@ -347,7 +347,7 @@
     "mode": "normal → normal",
     "before": "foo bar/[CURSOR]baz",
     "after": "fo[CURSOR]o bar/baz",
-    "explanation": "gE は前の WORD の末尾へ戻る。",
+    "explanation": "gE は whitespace 区切りの WORD を単位にして、前の WORD の末尾へ戻る。記号を含む塊をひとまとまりとして扱いたいときは ge ではなく gE が合う。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
     "tags": [
@@ -363,7 +363,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]  one\n  two\n  three",
     "after": "  one\n  [CURSOR]two\n  three",
-    "explanation": "+ は次の行の最初の非空白文字へ移動する。",
+    "explanation": "+ は次の行へ移動しつつ、その行の最初の非空白文字へ着地する。単なる j よりも、インデントされたコードの先頭へ自然に降りられる。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 1,
     "tags": [
@@ -380,7 +380,7 @@
     "mode": "normal → normal",
     "before": "  one\n  two\n[CURSOR]  three",
     "after": "  one\n  [CURSOR]two\n  three",
-    "explanation": "- は前の行の最初の非空白文字へ移動する。",
+    "explanation": "- は前の行へ移動しつつ、その行の最初の非空白文字へ着地する。上方向でも内容の先頭へ合わせたいときに便利。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 1,
     "tags": [
@@ -397,7 +397,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]ab:cd:ef",
     "after": "ab:[CURSOR]cd:ef",
-    "explanation": "f と ; で進んだあと、, で 1 回戻ってから l で次の文字へ進む。",
+    "explanation": "f: で : へ飛び、; で次の : を同方向に繰り返し、, で1つ戻ってから l で内側へ入る流れ。文字検索の繰り返しと反転を組み合わせる典型例。",
     "maxKeystrokes": 7,
     "optimalKeystrokes": 5,
     "tags": [
@@ -413,28 +413,12 @@
     "mode": "normal → normal",
     "before": "One mi[CURSOR]ddle here. Two words here.",
     "after": "One middle here. [CURSOR]Two words here.",
-    "explanation": ") は次の文の先頭へ移動する。",
+    "explanation": ") は次の文頭へ移動する。文章やコメントのように sentence 単位で前へ進みたいときに、単語移動より大きな粒度で動ける。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
     "tags": [
       "movement",
       "sentence"
-    ],
-    "difficulty": 3
-  },
-  {
-    "id": "move_038",
-    "title": "戻って 1 文字進む",
-    "solution": "f(;;,l",
-    "mode": "normal → normal",
-    "before": "[CURSOR]a(b)c(d)e(f)",
-    "after": "a(b)c([CURSOR]d)e(f)",
-    "explanation": "f と ; で進んだあと、, で 1 回戻ってから l で中の文字へ進む。",
-    "maxKeystrokes": 8,
-    "optimalKeystrokes": 6,
-    "tags": [
-      "movement",
-      "repeat"
     ],
     "difficulty": 3
   },
@@ -445,7 +429,7 @@
     "mode": "normal → normal",
     "before": "One. Two words here. [CURSOR]Three.",
     "after": "One. [CURSOR]Two words here. Three.",
-    "explanation": "( は前の文の先頭へ移動する。",
+    "explanation": "( は前の文頭へ戻る。) の逆方向で、文章構造を sentence 単位でたどりたいときに使う。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
     "tags": [
@@ -461,10 +445,13 @@
     "mode": "normal → normal",
     "before": "line 1\nline 2\n[CURSOR]line 3",
     "after": "[CURSOR]line 1\nline 2\nline 3",
-    "explanation": "gg でファイルの最初の行に移動する。",
+    "explanation": "gg はファイル先頭へ移動する。行番号を省略した大域移動の基本で、長いファイルでも一発で最上部へ戻れる。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
-    "tags": ["movement", "vertical"],
+    "tags": [
+      "movement",
+      "vertical"
+    ],
     "difficulty": 1
   },
   {
@@ -474,10 +461,13 @@
     "mode": "normal → normal",
     "before": "[CURSOR]line 1\nline 2\nline 3",
     "after": "line 1\nline 2\n[CURSOR]line 3",
-    "explanation": "G でファイルの最終行に移動する。",
+    "explanation": "G はファイル末尾へ移動する。gg と対になる全体移動で、最後の定義やログ末尾を見たいときに便利。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
-    "tags": ["movement", "vertical"],
+    "tags": [
+      "movement",
+      "vertical"
+    ],
     "difficulty": 1
   },
   {
@@ -487,10 +477,13 @@
     "mode": "normal → normal",
     "before": "[CURSOR](bracket matching)",
     "after": "(bracket matching[CURSOR])",
-    "explanation": "% で対応する括弧 () [] {} へ移動できる。",
+    "explanation": "% は対応する括弧やブレースへジャンプする。括弧構造を理解しながら移動できるので、条件式や関数呼び出しの対応確認で非常に強い。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
-    "tags": ["movement", "bracket"],
+    "tags": [
+      "movement",
+      "bracket"
+    ],
     "difficulty": 2
   },
   {
@@ -500,10 +493,13 @@
     "mode": "normal → normal",
     "before": "[CURSOR]foo.bar-baz next-word",
     "after": "foo.bar-baz [CURSOR]next-word",
-    "explanation": "W は空白区切りの単語 (WORD) 単位で進む。",
+    "explanation": "W は空白区切りの WORD 先頭へ進む。記号を含む識別子やパスのように、Vim の word より大きい塊で動きたいときに使う。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
-    "tags": ["movement", "word"],
+    "tags": [
+      "movement",
+      "word"
+    ],
     "difficulty": 2
   },
   {
@@ -513,10 +509,13 @@
     "mode": "normal → normal",
     "before": "prev.word [CURSOR]current",
     "after": "[CURSOR]prev.word current",
-    "explanation": "B は空白区切りの単語 (WORD) 単位で戻る。",
+    "explanation": "B は空白区切りの WORD 先頭へ戻る。w/b と W/B は単語境界の定義が違うので、記号をまたがず一塊で扱いたい場面で使い分ける。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
-    "tags": ["movement", "word"],
+    "tags": [
+      "movement",
+      "word"
+    ],
     "difficulty": 2
   },
   {
@@ -526,10 +525,13 @@
     "mode": "normal → normal",
     "before": "[CURSOR]foo.bar-baz next",
     "after": "foo.bar-ba[CURSOR]z next",
-    "explanation": "E は空白区切りの単語 (WORD) 末尾へ進む。",
+    "explanation": "E は空白区切りの WORD 末尾へ移動する。記号込みの塊の終わりへ直接行きたいときに向いている。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
-    "tags": ["movement", "word"],
+    "tags": [
+      "movement",
+      "word"
+    ],
     "difficulty": 2
   },
   {
@@ -539,10 +541,13 @@
     "mode": "normal → normal",
     "before": "[CURSOR]text with trailing spaces    ",
     "after": "text with trailing space[CURSOR]s    ",
-    "explanation": "g_ は行末の空白を除いた最後の文字へ移動する。",
+    "explanation": "g_ は行末の改行直前ではなく、最後の非空白文字へ移動する。末尾の空白を飛ばして内容の終わりに合わせたいときに便利。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
-    "tags": ["movement", "line"],
+    "tags": [
+      "movement",
+      "line"
+    ],
     "difficulty": 2
   },
   {
@@ -552,10 +557,13 @@
     "mode": "normal → normal",
     "before": "[CURSOR]apple banana apple",
     "after": "apple banana [CURSOR]apple",
-    "explanation": "* でカーソル下の単語を前方検索する。",
+    "explanation": "* はカーソル下の単語をそのまま前方検索する。単語を打ち直さずに次の同名シンボルへ飛べるので、変数参照を追うときに強い。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
-    "tags": ["movement", "search"],
+    "tags": [
+      "movement",
+      "search"
+    ],
     "difficulty": 2
   },
   {
@@ -565,10 +573,13 @@
     "mode": "normal → normal",
     "before": "apple banana [CURSOR]apple",
     "after": "[CURSOR]apple banana apple",
-    "explanation": "# でカーソル下の単語を後方検索する。",
+    "explanation": "# はカーソル下の単語を後方検索する。* の逆方向で、直前の同名シンボルや定義へ戻りたいときに使いやすい。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
-    "tags": ["movement", "search"],
+    "tags": [
+      "movement",
+      "search"
+    ],
     "difficulty": 2
   },
   {
@@ -578,10 +589,13 @@
     "mode": "normal → normal",
     "before": "intro 1\nintro 2\n\n[CURSOR]para 1 line 1\npara 1 line 2\n\npara 2",
     "after": "intro 1\nintro 2\n\npara 1 line 1\npara 1 line 2\n[CURSOR]\npara 2",
-    "explanation": "} で次の空行（段落の境界）へ移動する。",
+    "explanation": "} は次の段落へ進む。空行を境界として大きめの塊をまたげるので、文章や設定ファイルでセクション単位に移動できる。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
-    "tags": ["movement", "paragraph"],
+    "tags": [
+      "movement",
+      "paragraph"
+    ],
     "difficulty": 2
   },
   {
@@ -591,10 +605,13 @@
     "mode": "normal → normal",
     "before": "intro 1\nintro 2\n\npara 1 line 1\npara 1 line 2\n\npara 2 line 1\n[CURSOR]para 2 line 2",
     "after": "intro 1\nintro 2\n\npara 1 line 1\npara 1 line 2\n[CURSOR]\npara 2 line 1\npara 2 line 2",
-    "explanation": "{ で前の空行（段落の境界）へ移動する。",
+    "explanation": "{ は前の段落へ戻る。} の逆方向で、空行区切りのブロックをさかのぼりたいときに便利。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
-    "tags": ["movement", "paragraph"],
+    "tags": [
+      "movement",
+      "paragraph"
+    ],
     "difficulty": 2
   },
   {
@@ -604,10 +621,13 @@
     "mode": "normal → visual",
     "before": "alpha [CURSOR]beta gamma",
     "after": "alpha beta gamma[CURSOR]",
-    "explanation": "文字単位 Visual を始めて行末まで広げるには v$ を使う。",
+    "explanation": "v は characterwise Visual を開始し、$ で行末まで範囲を伸ばす。移動だけでなく、選択範囲を後続の削除や変更へつなげる基本形になる。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
-    "tags": ["movement", "visual"],
+    "tags": [
+      "movement",
+      "visual"
+    ],
     "difficulty": 2
   },
   {
@@ -617,10 +637,14 @@
     "mode": "normal → visual_line",
     "before": "one\n[CURSOR]two\nthree",
     "after": "one\ntwo\n[CURSOR]three",
-    "explanation": "行単位 Visual を始めて次の行まで広げるには Vj を使う。",
+    "explanation": "V は行単位 Visual を開始し、j で次の行まで広げる。行ごと選択したいときは v ではなく V を使うと範囲が安定する。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
-    "tags": ["movement", "visual", "line"],
+    "tags": [
+      "movement",
+      "visual",
+      "line"
+    ],
     "difficulty": 2
   },
   {
@@ -630,10 +654,13 @@
     "mode": "normal → normal",
     "before": "[CURSOR]alphabeta gamma",
     "after": "alpha[CURSOR]beta gamma",
-    "explanation": "/beta<CR> で前方検索して一致箇所へ移動する。",
+    "explanation": "/pattern<CR> は前方検索の基本で、現在位置より後ろにある一致へ直接飛べる。長い行や複数行をまたぐ探索で特に有効。",
     "maxKeystrokes": 8,
     "optimalKeystrokes": 6,
-    "tags": ["movement", "search"],
+    "tags": [
+      "movement",
+      "search"
+    ],
     "difficulty": 2
   },
   {
@@ -643,10 +670,13 @@
     "mode": "normal → normal",
     "before": "[CURSOR]one target\ntwo target\nthree target",
     "after": "one target\ntwo [CURSOR]target\nthree target",
-    "explanation": "/target<CR> で最初の一致へ飛び、n で次の一致へ進む。",
+    "explanation": "/target<CR> で最初の一致へ飛び、n で同方向の次の一致へ進む。検索後の n / N を使えると、同じ語を連続して追いやすい。",
     "maxKeystrokes": 10,
     "optimalKeystrokes": 9,
-    "tags": ["movement", "search"],
+    "tags": [
+      "movement",
+      "search"
+    ],
     "difficulty": 3
   },
   {
@@ -656,23 +686,13 @@
     "mode": "normal → normal",
     "before": "one target\ntwo target\n[CURSOR]three target",
     "after": "one [CURSOR]target\ntwo target\nthree target",
-    "explanation": "?target<CR> で上方向へ検索し、n で同じ方向の前の一致へ進む。",
+    "explanation": "?target<CR> は逆方向検索で、n はその検索方向を維持したまま次の一致へ進む。/ と ? で n の向きが変わる感覚を覚えるのが重要。",
     "maxKeystrokes": 10,
     "optimalKeystrokes": 9,
-    "tags": ["movement", "search"],
-    "difficulty": 3
-  },
-  {
-    "id": "move_066",
-    "title": "文字検索を逆に繰り返す",
-    "solution": "f(;,",
-    "mode": "normal → normal",
-    "before": "[CURSOR]call(foo)(bar)",
-    "after": "call[CURSOR](foo)(bar)",
-    "explanation": "f( で最初の ( へ移動し、; で次の一致、, で 1 つ前の一致へ戻れる。",
-    "maxKeystrokes": 6,
-    "optimalKeystrokes": 4,
-    "tags": ["movement", "find", "repeat"],
+    "tags": [
+      "movement",
+      "search"
+    ],
     "difficulty": 3
   }
 ]

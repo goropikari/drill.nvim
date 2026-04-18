@@ -112,7 +112,6 @@ local problem_translations = {
   move_034 = { en = { title = "Go to the first non-blank of the previous line", explanation = "- moves to the first non-blank character of the previous line." } },
   move_036 = { en = { title = "Go back, then move one character", explanation = "After moving with f and ;, use , once to go back, then l to move to the next character." } },
   move_037 = { en = { title = "Move to the next sentence", explanation = ") moves to the start of the next sentence." } },
-  move_038 = { en = { title = "Go back, then move inside", explanation = "After moving with f and ;, use , once to go back, then l to move onto the inner character." } },
   move_049 = { en = { title = "Move to the previous sentence", explanation = "( moves to the start of the previous sentence." } },
   move_050 = { en = { title = "Go to the top of the file", explanation = "Use gg to move to the first line of the file." } },
   move_051 = { en = { title = "Go to the end of the file", explanation = "Use G to move to the last line of the file." } },

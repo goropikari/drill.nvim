@@ -6,7 +6,7 @@
     "mode": "normal → normal",
     "before": "typo[CURSOR]o",
     "after": "typ[CURSOR]o",
-    "explanation": "カーソル上の不要な 1 文字は x で削除できる。",
+    "explanation": "x はカーソル上の1文字だけを削除する最小の削除コマンド。余分な文字が1つだけある typographical mistake を直すときに最も素直。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 1,
     "tags": [
@@ -22,7 +22,7 @@
     "mode": "normal → normal",
     "before": "keep [CURSOR]remove_now end",
     "after": "keep [CURSOR]end",
-    "explanation": "単語を次の区切りまで削除するには dw を使う。",
+    "explanation": "dw はカーソル位置から次の単語境界まで削除する。単語全体を消したいが行全体や周辺までは壊したくないときの基本。",
     "maxKeystrokes": 5,
     "optimalKeystrokes": 2,
     "tags": [
@@ -38,7 +38,7 @@
     "mode": "normal → normal",
     "before": "total co[CURSOR]unt",
     "after": "total[CURSOR] ",
-    "explanation": "カーソル下の単語を内部テキストオブジェクトで消すには diw を使う。",
+    "explanation": "diw は inner word を対象にした削除で、単語本体だけを消して周囲の空白や区切りを残しやすい。text object を使う編集の入口になる。",
     "maxKeystrokes": 6,
     "optimalKeystrokes": 3,
     "tags": [
@@ -54,7 +54,7 @@
     "mode": "normal → normal",
     "before": "us[CURSOR]er_name",
     "after": "usernam[CURSOR]e",
-    "explanation": "単語全体の置換には ciw が向いている。",
+    "explanation": "ciw は単語全体を change して Insert へ入る操作。削除してから挿入するより1つのまとまりとして置換できるので、識別子のリネームに向いている。",
     "maxKeystrokes": 14,
     "optimalKeystrokes": 12,
     "tags": [
@@ -66,12 +66,11 @@
   {
     "id": "edit_005",
     "title": "行削除",
-
     "solution": "dd",
     "mode": "normal → normal",
     "before": "first\n[CURSOR]remove me\nlast",
     "after": "first\n[CURSOR]last",
-    "explanation": "現在行全体の削除は dd を使う。",
+    "explanation": "dd は現在行全体を削除する。行単位の編集は文字単位で消すより圧倒的に速いので、不要行を見つけたらまず候補になる。",
     "maxKeystrokes": 5,
     "optimalKeystrokes": 2,
     "tags": [
@@ -83,12 +82,11 @@
   {
     "id": "edit_006",
     "title": "行末削除",
-
     "solution": "D",
     "mode": "normal → normal",
     "before": "value[CURSOR] = 42;",
     "after": "valu[CURSOR]e",
-    "explanation": "カーソル位置から行末まで削除するには D を使う。",
+    "explanation": "D はカーソル位置から行末までを削除する。d$ と同等で、後半だけ捨てたいときに短く書ける。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 1,
     "tags": [
@@ -104,7 +102,7 @@
     "mode": "normal → normal",
     "before": "status: [CURSOR]old",
     "after": "status: ne[CURSOR]w",
-    "explanation": "カーソル位置から行末まで置き換えるには C を使う。",
+    "explanation": "C はカーソル位置から行末までを change し、そのまま Insert へ入る。末尾側だけ別の内容へ置き換えるときに D + i より自然。",
     "maxKeystrokes": 8,
     "optimalKeystrokes": 5,
     "tags": [
@@ -120,7 +118,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]name",
     "after": "use[CURSOR]rname",
-    "explanation": "カーソル位置の前に文字を入れるには i を使う。",
+    "explanation": "i はカーソルの前に挿入する基本コマンド。文字列の先頭や途中に内容を差し込む編集の出発点になる。",
     "maxKeystrokes": 9,
     "optimalKeystrokes": 6,
     "tags": [
@@ -136,7 +134,7 @@
     "mode": "normal → normal",
     "before": "ke[CURSOR]y",
     "after": "key[CURSOR]s",
-    "explanation": "カーソルの後ろに追加するには a を使う。",
+    "explanation": "a はカーソルの後ろへ追加する。今いる文字を残したまま、その直後から続きを打ちたいときは i より a が自然。",
     "maxKeystrokes": 6,
     "optimalKeystrokes": 3,
     "tags": [
@@ -152,7 +150,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]return value",
     "after": "return value[CURSOR];",
-    "explanation": "行末へ移動して挿入するには A を使う。",
+    "explanation": "A は行末へ移動してから挿入する。末尾追記をしたいときに $a より短く、意図もはっきりしている。",
     "maxKeystrokes": 6,
     "optimalKeystrokes": 3,
     "tags": [
@@ -168,7 +166,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]header\nfooter",
     "after": "header\nite[CURSOR]m\nfooter",
-    "explanation": "現在行の下に新しい行を作るには o を使う。",
+    "explanation": "o は現在行の下に新しい行を作って Insert に入る。次の行へ項目を追加したいときの基本で、改行と移動をまとめて行える。",
     "maxKeystrokes": 9,
     "optimalKeystrokes": 6,
     "tags": [
@@ -185,7 +183,7 @@
     "mode": "normal → normal",
     "before": "header\n[CURSOR]footer",
     "after": "header\nite[CURSOR]m\nfooter",
-    "explanation": "現在行の上に新しい行を作るには O を使う。",
+    "explanation": "O は現在行の上に新しい行を作って Insert に入る。前置き行や見出しを差し込みたいときに便利。",
     "maxKeystrokes": 9,
     "optimalKeystrokes": 6,
     "tags": [
@@ -202,7 +200,7 @@
     "mode": "normal → normal",
     "before": "lo[CURSOR]gn",
     "after": "log[CURSOR]in",
-    "explanation": "カーソル位置の直後に文字を追加するには a を使う。",
+    "explanation": "a は現在文字の後ろに入るので、単語の途中で1文字足したい場面にも使える。カーソル位置そのものを上書きしないのが i との違い。",
     "maxKeystrokes": 6,
     "optimalKeystrokes": 3,
     "tags": [
@@ -218,7 +216,7 @@
     "mode": "normal → normal",
     "before": "he[CURSOR]lo",
     "after": "he[CURSOR]llo",
-    "explanation": "カーソル位置の直前に文字を挿入するには i を使う。",
+    "explanation": "i は現在位置の直前へ差し込む。既存文字を保ったまま手前に1文字追加したいときの基本。",
     "maxKeystrokes": 6,
     "optimalKeystrokes": 3,
     "tags": [
@@ -234,7 +232,7 @@
     "mode": "normal → normal",
     "before": "red [CURSOR]green blue gold",
     "after": "red [CURSOR]gold",
-    "explanation": "2dw で 2 単語分をまとめて削除できる。",
+    "explanation": "2dw のように operator に count を付けると、同じ削除をまとめて繰り返せる。複数単語を一気に消すなら繰り返し入力より count のほうが速い。",
     "maxKeystrokes": 6,
     "optimalKeystrokes": 3,
     "tags": [
@@ -251,7 +249,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]cat;",
     "after": "do[CURSOR]g;",
-    "explanation": "cw はカーソル位置から単語末尾まで変更する。後ろの ; は残る。",
+    "explanation": "cw はカーソル位置から単語末尾までを change する。単語全体ではなく後半だけ差し替えたいときに ciw より狭く使える。",
     "maxKeystrokes": 8,
     "optimalKeystrokes": 6,
     "tags": [
@@ -267,7 +265,7 @@
     "mode": "normal → normal",
     "before": "hello[CURSOR]ooox",
     "after": "hello[CURSOR]x",
-    "explanation": "後ろの文字を残したまま 3 文字だけ消すなら、数値プレフィックス付き x が向いている。",
+    "explanation": "3x は x を3回分まとめて実行する。隣接する数文字を消すときは、1文字削除に count を乗せるだけで短くなる。",
     "maxKeystrokes": 2,
     "optimalKeystrokes": 2,
     "tags": [
@@ -284,7 +282,7 @@
     "mode": "normal → normal",
     "before": "done;[CURSOR]x",
     "after": "done[CURSOR]x",
-    "explanation": "カーソル手前の 1 文字を削除するには X を使う。",
+    "explanation": "X はカーソル手前の1文字を削除する。x が現在文字なら、X は1つ前の文字を対象にする違いがある。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 1,
     "tags": [
@@ -300,7 +298,7 @@
     "mode": "normal → normal",
     "before": "keep\n[CURSOR]drop1\ndrop2\ntail",
     "after": "keep\n[CURSOR]tail",
-    "explanation": "2dd は現在行から下へ 2 行をまとめて削除する。",
+    "explanation": "2dd は現在行から2行まとめて削除する。連続した不要行を行単位で消すなら、count 付き dd が最短になりやすい。",
     "maxKeystrokes": 6,
     "optimalKeystrokes": 3,
     "tags": [
@@ -317,7 +315,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]js!",
     "after": "lu[CURSOR]a",
-    "explanation": "R は置換モードに入り、既存の文字を順に上書きする。",
+    "explanation": "R は Replace mode に入り、既存文字を1文字ずつ上書きする。長さが近い文字列へ差し替えるときに、挿入よりもズレを抑えやすい。",
     "maxKeystrokes": 8,
     "optimalKeystrokes": 5,
     "tags": [
@@ -333,7 +331,7 @@
     "mode": "normal → normal",
     "before": "prefix [CURSOR]MiXeD stay",
     "after": "prefix [CURSOR]mIxEd stay",
-    "explanation": "g~ とモーションを組み合わせると、範囲の大文字小文字を反転できる。",
+    "explanation": "g~ は対象範囲の大文字小文字を反転する operator で、w を組み合わせると単語単位で反転できる。~ 単体より範囲指定がしやすい。",
     "maxKeystrokes": 5,
     "optimalKeystrokes": 3,
     "tags": [
@@ -349,7 +347,7 @@
     "mode": "normal → normal",
     "before": "b[CURSOR]aad",
     "after": "b[CURSOR]d",
-    "explanation": ". で直前の変更をもう一度繰り返せる。",
+    "explanation": ". は直前の変更をそのまま繰り返す。繰り返しパターンを見つけたら再入力せず . に任せるのが Vim 編集の重要な発想。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
     "tags": [
@@ -365,7 +363,7 @@
     "mode": "normal → normal",
     "before": "[CURSOR]fn main()",
     "after": "fn main() [CURSOR]{",
-    "explanation": "複数文字の追加でも A が使える。",
+    "explanation": "A は行末追記なので、複数文字の追加でも形は同じ。行の最後に記号やブロック開始を足すときの定番。",
     "maxKeystrokes": 7,
     "optimalKeystrokes": 4,
     "tags": [
@@ -381,7 +379,7 @@
     "mode": "normal → normal",
     "before": "    va[CURSOR]lue",
     "after": "    prefix[CURSOR]_value",
-    "explanation": "I は行頭の非空白文字位置へ移動して挿入を始める。",
+    "explanation": "I は行頭の空白を飛ばして最初の非空白位置から挿入する。インデントを保ったままプレフィックスを付けたいときに便利。",
     "maxKeystrokes": 12,
     "optimalKeystrokes": 9,
     "tags": [
@@ -397,7 +395,7 @@
     "mode": "normal → normal",
     "before": "    [CURSOR]value",
     "after": "/[CURSOR]/    value",
-    "explanation": "gI はインデントを無視して絶対行頭から挿入を始める。ここでは // だけを先頭に足す。",
+    "explanation": "gI はインデントを無視して絶対行頭から挿入する。コメント記号や shebang のように、本当の先頭へ入れたいときに I と使い分ける。",
     "maxKeystrokes": 9,
     "optimalKeystrokes": 5,
     "tags": [
@@ -413,7 +411,7 @@
     "mode": "normal → normal",
     "before": "value[CURSOR]ee",
     "after": "valu[CURSOR]e",
-    "explanation": "同じ削除を繰り返すなら 2x が短い。",
+    "explanation": "2x は隣接する2文字をまとめて削除する。末尾側の短い不要部分を切るときも、count を付けるだけで十分なことが多い。",
     "maxKeystrokes": 5,
     "optimalKeystrokes": 2,
     "tags": [
@@ -430,7 +428,7 @@
     "mode": "normal → normal",
     "before": "one\n[CURSOR]two\nthree",
     "after": "one\nthree\n[CURSOR]two",
-    "explanation": "dd で切って p で下に貼ると、現在行を 1 つ下へ移動できる。",
+    "explanation": "ddp は現在行を切り取って下へ貼り直す流れで、1行下への移動になる。行の並び替えは delete と put の組み合わせで考えると応用が利く。",
     "maxKeystrokes": 5,
     "optimalKeystrokes": 3,
     "tags": [
@@ -447,7 +445,7 @@
     "mode": "normal → normal",
     "before": "one\ntwo\n[CURSOR]three",
     "after": "one\n[CURSOR]three\ntwo",
-    "explanation": "dd で切って P で上に貼ると、現在行を 1 つ上へ移動できる。",
+    "explanation": "ddP は現在行を切り取って上側へ貼り直すので、1行上への移動になる。ddp と P / p の違いで上下を制御できる。",
     "maxKeystrokes": 5,
     "optimalKeystrokes": 3,
     "tags": [
@@ -464,10 +462,13 @@
     "mode": "normal → normal",
     "before": "f[CURSOR]oo",
     "after": "f[CURSOR]xo",
-    "explanation": "r + 文字で、カーソル上の 1 文字を即座に置き換える。",
+    "explanation": "r{char} は現在文字を1文字だけ即座に置換する。Insert に入らず1文字だけ差し替えたいなら最短候補。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
-    "tags": ["edit", "replace"],
+    "tags": [
+      "edit",
+      "replace"
+    ],
     "difficulty": 1
   },
   {
@@ -477,10 +478,13 @@
     "mode": "normal → normal",
     "before": "a[CURSOR]bc",
     "after": "ax[CURSOR]yc",
-    "explanation": "s は 1 文字消して挿入モードに入る。2 文字入れるなら r では足りない。",
+    "explanation": "s は現在文字を削除して Insert に入るので、1文字消して複数文字を入れたいときに向く。r は1文字置換専用なので、追加があるなら s が自然。",
     "maxKeystrokes": 6,
     "optimalKeystrokes": 4,
-    "tags": ["edit", "substitute"],
+    "tags": [
+      "edit",
+      "substitute"
+    ],
     "difficulty": 1
   },
   {
@@ -490,10 +494,14 @@
     "mode": "normal → normal",
     "before": "old [CURSOR]line",
     "after": "ne[CURSOR]w",
-    "explanation": "S は行全体を削除して挿入モードに入る。",
+    "explanation": "S は行全体を削除して Insert に入る。1行まるごと別内容へ差し替えるときは cc と同系統で、行編集の基本。",
     "maxKeystrokes": 7,
     "optimalKeystrokes": 5,
-    "tags": ["edit", "substitute", "line"],
+    "tags": [
+      "edit",
+      "substitute",
+      "line"
+    ],
     "difficulty": 2
   },
   {
@@ -503,10 +511,13 @@
     "mode": "normal → normal",
     "before": "[CURSOR]abc",
     "after": "A[CURSOR]bc",
-    "explanation": "~ はカーソル下の文字の大文字小文字を入れ替えて右に移動する。",
+    "explanation": "~ は現在文字の大文字小文字を反転し、右へ1文字進む。単一文字のケース修正なら operator を使うより軽い。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
-    "tags": ["edit", "case"],
+    "tags": [
+      "edit",
+      "case"
+    ],
     "difficulty": 2
   },
   {
@@ -516,10 +527,13 @@
     "mode": "normal → normal",
     "before": "first[CURSOR]\nsecond",
     "after": "first[CURSOR] second",
-    "explanation": "J は現在行と次の行をスペース 1 つ挟んで結合する。",
+    "explanation": "J は現在行と次の行を空白1つで結合する。改行を消して自然な文や引数列を1行に戻したいときの定番。",
     "maxKeystrokes": 3,
     "optimalKeystrokes": 1,
-    "tags": ["edit", "line"],
+    "tags": [
+      "edit",
+      "line"
+    ],
     "difficulty": 2
   },
   {
@@ -529,10 +543,13 @@
     "mode": "normal → normal",
     "before": "[CURSOR]text",
     "after": "[CURSOR]    text",
-    "explanation": ">> で現在の行を右へインデントする。",
+    "explanation": ">> は現在行を1段右へインデントする。行単位のシフト操作なので、空白を手で足すより構造を保ちやすい。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
-    "tags": ["edit", "indent"],
+    "tags": [
+      "edit",
+      "indent"
+    ],
     "difficulty": 1
   },
   {
@@ -542,10 +559,13 @@
     "mode": "normal → normal",
     "before": "    [CURSOR]text",
     "after": "tex[CURSOR]t",
-    "explanation": "<< で現在の行を左へ戻す。実行後のカーソルは行頭ではなく 4 文字目に残る。",
+    "explanation": "<< は現在行を1段左へ戻す。インデントを減らしてブロックの深さを調整するときの基本操作。",
     "maxKeystrokes": 4,
     "optimalKeystrokes": 2,
-    "tags": ["edit", "indent"],
+    "tags": [
+      "edit",
+      "indent"
+    ],
     "difficulty": 1
   },
   {
@@ -555,10 +575,13 @@
     "mode": "normal → normal",
     "before": "[CURSOR]WORD",
     "after": "[CURSOR]word",
-    "explanation": "gu + モーションで、指定範囲を小文字にする。",
+    "explanation": "gu は対象範囲を小文字化する operator で、w と合わせると単語全体をまとめて lowercase にできる。ケース統一で役立つ。",
     "maxKeystrokes": 5,
     "optimalKeystrokes": 3,
-    "tags": ["edit", "case"],
+    "tags": [
+      "edit",
+      "case"
+    ],
     "difficulty": 3
   },
   {
@@ -568,10 +591,13 @@
     "mode": "normal → normal",
     "before": "[CURSOR]word",
     "after": "[CURSOR]WORD",
-    "explanation": "gU + モーションで、指定範囲を大文字にする。",
+    "explanation": "gU は対象範囲を大文字化する operator。定数名や強調用に単語全体を uppercase にしたいときに使いやすい。",
     "maxKeystrokes": 5,
     "optimalKeystrokes": 3,
-    "tags": ["edit", "case"],
+    "tags": [
+      "edit",
+      "case"
+    ],
     "difficulty": 3
   },
   {
@@ -581,10 +607,14 @@
     "mode": "normal → normal",
     "before": "call(ol[CURSOR]d_value)",
     "after": "call(new_valu[CURSOR]e)",
-    "explanation": "ci( なら括弧の内側だけを消して、そのまま新しい内容に置き換えられる。",
+    "explanation": "ci( は括弧の内側だけを change し、括弧そのものは残す。関数引数や式の中身だけ差し替えたいときに非常に応用が利く。",
     "maxKeystrokes": 16,
     "optimalKeystrokes": 13,
-    "tags": ["edit", "change", "textobject"],
+    "tags": [
+      "edit",
+      "change",
+      "textobject"
+    ],
     "difficulty": 3
   },
   {
@@ -594,10 +624,14 @@
     "mode": "normal → normal",
     "before": "print([CURSOR]\"debug\")",
     "after": "print([CURSOR])",
-    "explanation": "da\" で引用符を含む文字列全体をまとめて削除できる。",
+    "explanation": "da\" は引用符を含む around text object を削除する。中身だけではなく囲みごと消したいときは i ではなく a を使う。",
     "maxKeystrokes": 5,
     "optimalKeystrokes": 3,
-    "tags": ["edit", "delete", "textobject"],
+    "tags": [
+      "edit",
+      "delete",
+      "textobject"
+    ],
     "difficulty": 3
   },
   {
@@ -607,10 +641,14 @@
     "mode": "normal → normal",
     "before": "keep later re[CURSOR]move",
     "after": "keep late[CURSOR]r",
-    "explanation": "行末の単語を消す場面では、daw なら手前の空白ごと削除できる。dw だと空白が 1 つ残る。",
+    "explanation": "daw は単語本体だけでなく周囲の空白も含めて削除しやすい。単語を消したあとに余計なスペースを残したくない場面で有効。",
     "maxKeystrokes": 5,
     "optimalKeystrokes": 3,
-    "tags": ["edit", "delete", "textobject"],
+    "tags": [
+      "edit",
+      "delete",
+      "textobject"
+    ],
     "difficulty": 2
   },
   {
@@ -620,10 +658,15 @@
     "mode": "normal → normal",
     "before": "[CURSOR]alpha\nbeta",
     "after": "alpha\n[CURSOR]alpha\nbeta",
-    "explanation": "yy で現在行を yank し、p で下に貼り付ける。",
+    "explanation": "yy で現在行を yank し、p で下へ貼り付けると行複製になる。delete を伴わずに複製だけしたいときの基本形。",
     "maxKeystrokes": 5,
     "optimalKeystrokes": 3,
-    "tags": ["edit", "yank", "put", "line"],
+    "tags": [
+      "edit",
+      "yank",
+      "put",
+      "line"
+    ],
     "difficulty": 2
   },
   {
@@ -633,10 +676,14 @@
     "mode": "normal → normal",
     "before": "print(\"deb[CURSOR]ug\")",
     "after": "print(\"war[CURSOR]n\")",
-    "explanation": "ci\" を使うと引用符は残したまま中身だけ差し替えられる。",
+    "explanation": "ci\" は引用符の内側だけを change し、引用符自体は残す。文字列の内容だけ差し替えたいときの典型的な text object 編集。",
     "maxKeystrokes": 12,
     "optimalKeystrokes": 8,
-    "tags": ["edit", "change", "textobject"],
+    "tags": [
+      "edit",
+      "change",
+      "textobject"
+    ],
     "difficulty": 3
   },
   {
@@ -646,10 +693,14 @@
     "mode": "normal → normal",
     "before": "items[ol[CURSOR]d_value]",
     "after": "items[[CURSOR]]",
-    "explanation": "di[ なら角括弧そのものは残して中身だけを削除できる。",
+    "explanation": "di[ は角括弧の内側だけを削除する。囲み記号は残して中身だけ空にしたいときに使えるので、配列や添字の編集で応用しやすい。",
     "maxKeystrokes": 5,
     "optimalKeystrokes": 3,
-    "tags": ["edit", "delete", "textobject"],
+    "tags": [
+      "edit",
+      "delete",
+      "textobject"
+    ],
     "difficulty": 3
   }
 ]
