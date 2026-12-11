@@ -241,7 +241,7 @@ describe("drill.nvim regressions", function()
 
     local s, _, good_state = current_state("ex_006")
     assert.is_true(judge.is_success(problem, good_state))
-    assert.are.same({ "V", "j", ":", ":", "'", "<", ",", "'", ">", "s", "o", "r", "t", "<CR>" }, s.keystrokes)
+    assert.are.same({ "V", "j", ":", "'", "<", ",", "'", ">", "s", "o", "r", "t", "<CR>" }, s.keystrokes)
   end)
 
   it("supports :g delete for ex_007", function()

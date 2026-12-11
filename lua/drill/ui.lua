@@ -188,7 +188,7 @@ function M.render_stats(app)
 
   vim.keymap.set("n", "q", function()
     close_window(winid)
-  end, { buffer = bufnr, silent = true })
+  end, { buf = bufnr, silent = true })
 end
 
 function M.render_hud(session, problem)
@@ -330,10 +330,10 @@ function M.show_result(session, result, problem, progress_entry, settings)
 
   vim.keymap.set("n", "q", function()
     close_window(winid)
-  end, { buffer = bufnr, silent = true })
+  end, { buf = bufnr, silent = true })
   vim.keymap.set("n", "<Esc>", function()
     close_window(winid)
-  end, { buffer = bufnr, silent = true })
+  end, { buf = bufnr, silent = true })
 end
 
 return M

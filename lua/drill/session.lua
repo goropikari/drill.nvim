@@ -299,7 +299,7 @@ function M.start(app, problem)
 
   vim.keymap.set("n", "q", function()
     vim.notify(i18n.t(app.settings, "use_giveup"), vim.log.levels.INFO)
-  end, { buffer = bufnr, silent = true })
+  end, { buf = bufnr, silent = true })
 
   app.progress.lastProblemId = problem.id
   app.storage.save_progress(app.progress)
@@ -393,7 +393,7 @@ function M.attach(app)
     end
 
     if not in_cmdline and session.mode == "normal" and label == leader then
-      local token = vim.loop.hrtime()
+      local token = vim.uv.hrtime()
       session.pending_leader = {
         label = label,
         token = token,
